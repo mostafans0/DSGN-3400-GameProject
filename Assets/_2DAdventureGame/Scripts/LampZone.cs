@@ -2,15 +2,18 @@ using UnityEngine;
 
 public class LampZone : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public LayerMask obstacles;
 
-    // Update is called once per frame
-    void Update()
+    public bool IsInLight(Transform player)
     {
-        
+        Collider2D zone = GetComponent<Collider2D>();
+
+        if (!zone.OverlapPoint(player.position))
+            return false;
+
+        return !Physics2D.Linecast(
+            transform.position,
+            player.position,
+            obstacles);
     }
 }
