@@ -5,6 +5,7 @@ public class EnemyController : MonoBehaviour
     public float changeTime = 3.0f;
     public bool vertical;
     public float speed;
+    public FlashlightController flashlight;
     Rigidbody2D rigidbody2d;
     float timer;
     int direction = 1;
@@ -30,6 +31,11 @@ public class EnemyController : MonoBehaviour
     void FixedUpdate()
     {
         Vector2 position = rigidbody2d.position;
+
+        if (flashlight.IsLighting(transform.position))
+        {
+            return;
+        }
 
         if (vertical)
         {
