@@ -1,15 +1,23 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
 public class FearVisuals : MonoBehaviour
 {
     public PlayerController player;
-    public Light2D globalLight;
+    public Volume volume;
+
+    Vignette vignette;
+
+    void Start()
+    {
+        volume.profile.TryGet(out vignette);
+    }
 
     void Update()
     {
         float fear = player.fear / (float)player.maxFear;
 
-        globalLight.intensity = Mathf.Lerp(0.15f, 0.03f, fear);
+        vignette.intensity.value = Mathf.Lerp(0f, 0.6f, fear);
     }
 }

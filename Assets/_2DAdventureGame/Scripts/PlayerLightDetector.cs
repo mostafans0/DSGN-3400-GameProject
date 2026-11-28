@@ -51,19 +51,9 @@ public class PlayerLightDetector : MonoBehaviour
         {
             fearTimer += Time.deltaTime;
 
-            if (fearTimer >= 10f)
+            if (fearTimer >= 4f)
             {
                 player.ChangeFear(1);
-                fearTimer = 0;
-            }
-        }
-        else if (inLight)
-        {
-            fearTimer += Time.deltaTime;
-
-            if (fearTimer >= 5f)
-            {
-                player.ChangeFear(-1);
                 fearTimer = 0;
             }
         }
