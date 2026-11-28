@@ -456,6 +456,7 @@ GameObject:
   m_Component:
   - component: {fileID: 619394802}
   - component: {fileID: 619394801}
+  - component: {fileID: 619394803}
   m_Layer: 0
   m_Name: Global Light 2D
   m_TagString: Untagged
@@ -530,6 +531,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &619394803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 619394800}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79b0ea1818e60479f944423665d054bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FearVisuals
+  player: {fileID: 3502479361153894011}
+  globalLight: {fileID: 619394801}
 --- !u!1 &1129421623
 GameObject:
   m_ObjectHideFlags: 0
@@ -5831,6 +5846,18 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6ac391c5e8f945f448197ef812122eba, type: 3}
+--- !u!114 &3502479361153894011 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 683787906332875062, guid: 6ac391c5e8f945f448197ef812122eba,
+    type: 3}
+  m_PrefabInstance: {fileID: 3502479361153894010}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53b2471c4e88d844ea59845bf56471c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
 --- !u!1001 &5486097264413256584
 PrefabInstance:
   m_ObjectHideFlags: 0
