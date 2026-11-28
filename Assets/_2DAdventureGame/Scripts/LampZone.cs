@@ -4,16 +4,27 @@ public class LampZone : MonoBehaviour
 {
     public LayerMask obstacles;
 
-    public bool IsInLight(Transform player)
+    public bool IsInRange(Transform player)
     {
-        Collider2D zone = GetComponent<Collider2D>();
+        return GetComponent<Collider2D>()
+               .OverlapPoint(player.position);
+    }
 
-        if (!zone.OverlapPoint(player.position))
-            return false;
-
-        return !Physics2D.Linecast(
+    public bool IsBlocked(Transform player)
+    {
+        return Physics2D.Linecast(
             transform.position,
             player.position,
-            obstacles);
+            obstacles).collider != null;
+    }
+
+    public bool IsInLight(Transform player)
+    {
+        return IsInRange(player) && !IsBlocked(player);
+    }
+
+    public bool IsInCastShadow(Transform player)
+    {
+        return IsInRange(player) && IsBlocked(player);
     }
 }

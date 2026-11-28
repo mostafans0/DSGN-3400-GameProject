@@ -10,6 +10,6 @@ public class FearVisuals : MonoBehaviour
     {
         float fear = player.fear / (float)player.maxFear;
 
-        globalLight.intensity = Mathf.Lerp(0.3f, 0.05f, fear);
+        globalLight.intensity = Mathf.Lerp(0.15f, 0.03f, fear);
     }
 }

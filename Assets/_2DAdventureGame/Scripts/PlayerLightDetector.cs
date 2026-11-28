@@ -10,6 +10,9 @@ public class PlayerLightDetector : MonoBehaviour
 
     public bool inLight;
     public bool inShadow;
+    float fearTimer;
+    bool previousLight;
+    bool previousShadow;
 
     PlayerController player;
     float timer;
@@ -23,37 +26,50 @@ public class PlayerLightDetector : MonoBehaviour
     {
         inLight = lamp.IsInLight(transform);
 
+        bool normalShadow =
+            shadowZone.OverlapPoint(transform.position);
+
+        bool castShadow =
+            lamp.IsInCastShadow(transform);
+
         if (flashlightCountsAsLight && flashlight.flashlight.enabled)
         {
             inLight = true;
         }
 
-        inShadow = shadowZone.OverlapPoint(transform.position)
-                   && !inLight;
+        inShadow = (normalShadow || castShadow);
+
+        if (previousLight != inLight || previousShadow != inShadow)
+        {
+            fearTimer = 0;
+        }
+
+        previousLight = inLight;
+        previousShadow = inShadow;
 
         if (inShadow)
         {
-            timer += Time.deltaTime;
+            fearTimer += Time.deltaTime;
 
-            if (timer >= 10f)
+            if (fearTimer >= 10f)
             {
                 player.ChangeFear(1);
-                timer = 0;
+                fearTimer = 0;
             }
         }
         else if (inLight)
         {
-            timer += Time.deltaTime;
+            fearTimer += Time.deltaTime;
 
-            if (timer >= 5f)
+            if (fearTimer >= 5f)
             {
                 player.ChangeFear(-1);
-                timer = 0;
+                fearTimer = 0;
             }
         }
         else
         {
-            timer = 0;
+            fearTimer = 0;
         }
     }
 }

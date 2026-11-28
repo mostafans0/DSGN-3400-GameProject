@@ -6,7 +6,7 @@ public class PlayerController : MonoBehaviour
 {
     public InputAction MoveAction;
     Rigidbody2D rigidbody2d;
-    public int maxFear = 10;
+    public int maxFear = 4;
     public int fear { get { return currentFear; } }
 
     int currentFear = 0;
