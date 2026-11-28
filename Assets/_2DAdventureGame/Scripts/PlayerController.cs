@@ -62,3 +62,4 @@ public class PlayerController : MonoBehaviour
         UIHandler.instance.SetFearValue(currentFear / (float)maxFear);
     }
 }
+
