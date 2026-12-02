@@ -5587,6 +5587,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 109893521075673456, guid: b35fb80092298854684125a91c81834a,
+        type: 3}
+      propertyPath: obstacleMask.m_Bits
+      value: 64
+      objectReference: {fileID: 0}
     - target: {fileID: 2374135701966671087, guid: b35fb80092298854684125a91c81834a,
         type: 3}
       propertyPath: speed
