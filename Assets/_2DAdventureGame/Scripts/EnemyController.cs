@@ -1,18 +1,11 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// This script controls one enemy: it patrols back and forth, chases the player when it sees them,
-// searches where it last saw them, then returns to its patrol.
+// The "brain" of one enemy. It doesn't decide behavior itself. It holds the settings,
+// gives the state scripts their tools (seeing and moving), and switches between the states.
 public class EnemyController : MonoBehaviour
 {
-    // The four behaviors (states) the enemy can be in are:
-    // Patrol = walk back and forth,
-    // Chase = run after the player,
-    // Search = go to the last place the player was seen,
-    // Return = walk back to the patrol spot.
-    enum State { Patrol, Chase, Search, Return }
-
-    // --- Patrol settings ---
+    // --- Patrol settings (used by PatrolState) ---
     public float changeTime = 4.0f;   // Seconds walking in one direction before turning around
     public bool vertical;             // Tick to patrol up/down instead of left/right
     public float speed = 1.5f;        // Patrol and return speed
@@ -32,45 +25,43 @@ public class EnemyController : MonoBehaviour
     public Color chaseColor = new Color(1f, 0.4f, 0.4f);     // Red
     public Color searchColor = new Color(1f, 0.85f, 0.4f);   // Orange
 
-    Rigidbody2D rigidbody2d;
-    PlayerController player;
-    State state = State.Patrol;   // The enemy starts by patrolling
-    float timer;                  // Counts down to the next turn-around during patrol
-    int direction = 1;            // 1 = forward (right/up), -1 = backward (left/down)
-    Vector2 facing;               // The direction the enemy is looking; used for the vision cone
-    Vector2 lastKnownPos;         // Where the player was last seen
-    Vector2 returnPos;            // Where the enemy was when it left its patrol
-    float searchTimer;            // Counts down while searching
-    bool caught;                  // True once the player is caught, so we only reload once
+    // --- Shared information the states read and write ---
+    public Rigidbody2D Body { get; private set; }
+    public PlayerController Player { get; private set; }
+    public Vector2 Facing { get; set; }         // The direction the enemy is looking
+    public Vector2 LastKnownPos { get; set; }   // Where the player was last seen
+    public Vector2 ReturnPos { get; set; }      // Where the enemy was when it left its patrol
+
+    // --- The states ---
+    public PatrolState Patrol { get; private set; }
+    public ChaseState Chase { get; private set; }
+    public SearchState Search { get; private set; }
+    public ReturnState Return { get; private set; }
+    public EnemyState CurrentState { get { return currentState; } }
+
+    EnemyState currentState;
+    bool caught;   // True once the player is caught, so we only reload once
 
     void Start()
     {
-        timer = changeTime;
-        rigidbody2d = GetComponent<Rigidbody2D>();
-        player = FindFirstObjectByType<PlayerController>();   // Finds the player in the scene
+        Body = GetComponent<Rigidbody2D>();
+        Player = FindFirstObjectByType<PlayerController>();
         if (sprite == null) sprite = GetComponentInChildren<SpriteRenderer>();
-        facing = PatrolDirection();   // Start by looking in the patrol direction
+
+        // Create each state once and keep it
+        Patrol = new PatrolState(this);
+        Chase = new ChaseState(this);
+        Search = new SearchState(this);
+        Return = new ReturnState(this);
+
+        ChangeState(Patrol);   // The enemy starts by patrolling
     }
 
-    void Update()
-    {
-        // The turn-around timer only runs while patrolling.
-        if (state != State.Patrol) return;
-
-        timer -= Time.deltaTime;
-        if (timer < 0)
-        {
-            direction = -direction;   // Turn around
-            timer = changeTime;
-        }
-    }
-
-    // All movement and decisions run here, in step with the physics.
+    // The controller's whole job each frame: check for a catch, then let the current state act.
     void FixedUpdate()
     {
-        if (player == null || caught) return;
+        if (Player == null || caught) return;
 
-        // Catching is checked first, in every state.
         if (CanCatchPlayer())
         {
             caught = true;
@@ -78,114 +69,29 @@ public class EnemyController : MonoBehaviour
             return;
         }
 
-        switch (state)
-        {
-            case State.Patrol:
-                // If the player is in view, remember this spot and start chasing.
-                if (CanSeePlayer())
-                {
-                    returnPos = rigidbody2d.position;
-                    state = State.Chase;
-                    break;
-                }
-                MovePatrol();
-                break;
-
-            case State.Chase:
-                // The player hid, got too far, or is behind a wall: stop chasing and search.
-                if (!CanKeepChasing())
-                {
-                    state = State.Search;
-                    searchTimer = searchTime;
-                    break;
-                }
-                // Update the last known position every frame, then run toward it.
-                lastKnownPos = player.transform.position;
-                MoveToward(lastKnownPos, chaseSpeed);
-                break;
-
-            case State.Search:
-                // If the player shows up again, chase again.
-                if (CanSeePlayer())
-                {
-                    state = State.Chase;
-                    break;
-                }
-                // Walk (slower) to where the player was last seen, then wait until the timer ends.
-                MoveToward(lastKnownPos, chaseSpeed * 0.6f);
-                searchTimer -= Time.fixedDeltaTime;
-                if (searchTimer <= 0f) state = State.Return;   // Give up
-                break;
-
-            case State.Return:
-                // The player can still be spotted on the way back.
-                if (CanSeePlayer())
-                {
-                    state = State.Chase;
-                    break;
-                }
-                // MoveToward returns true once the enemy has arrived: resume patrolling.
-                if (MoveToward(returnPos, speed))
-                {
-                    timer = changeTime;
-                    state = State.Patrol;
-                }
-                break;
-        }
-
-        UpdateColor();
+        currentState.Tick();
     }
 
-    // Moves the enemy along its patrol line (horizontal or vertical).
-    void MovePatrol()
+    // Switches to another state and lets it set itself up.
+    public void ChangeState(EnemyState newState)
     {
-        Vector2 position = rigidbody2d.position;
-
-        if (vertical)
-        {
-            position.y = position.y + speed * direction * Time.deltaTime;
-        }
-        else
-        {
-            position.x = position.x + speed * direction * Time.deltaTime;
-        }
-
-        facing = PatrolDirection();            // Look where we are walking
-        rigidbody2d.MovePosition(position);    // Move through the physics system so walls block us
-    }
-
-    // The patrol direction as a vector, e.g. (1, 0) = right, (0, -1) = down.
-    Vector2 PatrolDirection()
-    {
-        return vertical ? new Vector2(0f, direction) : new Vector2(direction, 0f);
-    }
-
-    // Moves one step toward a target and turns to face it.
-    // Returns true once the enemy has reached the target.
-    bool MoveToward(Vector2 target, float moveSpeed)
-    {
-        Vector2 current = rigidbody2d.position;
-        Vector2 offset = target - current;
-        if (offset.sqrMagnitude < 0.0001f) return true;   // Already there
-
-        facing = offset.normalized;   // Look toward where we are going
-        rigidbody2d.MovePosition(Vector2.MoveTowards(current, target, moveSpeed * Time.fixedDeltaTime));
-        return false;
+        currentState = newState;
+        currentState.Enter();
     }
 
     // Vision check used to START a chase. The player must pass all of these:
     // not hidden, close enough, inside the cone angle, and not behind a wall.
-    bool CanSeePlayer()
+    public bool CanSeePlayer()
     {
-        if (player.IsHidden) return false;   // Shadows make the player invisible
+        if (Player.IsHidden) return false;   // Shadows make the player invisible
 
-        Vector2 toPlayer = (Vector2)player.transform.position - rigidbody2d.position;
+        Vector2 toPlayer = (Vector2)Player.transform.position - Body.position;
         float distance = toPlayer.magnitude;
         if (distance > viewDistance) return false;   // Too far
 
         // Angle between where we are looking and the direction to the player.
         // It must be within half of the cone width (the cone spreads to both sides).
-        float angle = Vector2.Angle(facing, toPlayer);
+        float angle = Vector2.Angle(Facing, toPlayer);
         if (angle > viewAngle * 0.5f) return false;
 
         return HasLineOfSight(toPlayer, distance);
@@ -193,11 +99,11 @@ public class EnemyController : MonoBehaviour
 
     // Used to CONTINUE a chase. It is more forgiving than CanSeePlayer:
     // no cone check, and a longer distance, so the enemy doesn't lose you easily.
-    bool CanKeepChasing()
+    public bool CanKeepChasing()
     {
-        if (player.IsHidden) return false;
+        if (Player.IsHidden) return false;
 
-        Vector2 toPlayer = (Vector2)player.transform.position - rigidbody2d.position;
+        Vector2 toPlayer = (Vector2)Player.transform.position - Body.position;
         float distance = toPlayer.magnitude;
         if (distance > loseSightDistance) return false;
 
@@ -208,29 +114,39 @@ public class EnemyController : MonoBehaviour
     // before reaching the player, the view is blocked. The "!" flips it: true means clear view.
     bool HasLineOfSight(Vector2 toPlayer, float distance)
     {
-        return !Physics2D.Raycast(rigidbody2d.position, toPlayer.normalized, distance, obstacleMask);
+        return !Physics2D.Raycast(Body.position, toPlayer.normalized, distance, obstacleMask);
     }
 
     // The player is caught if they are close enough and not hidden in a shadow.
     bool CanCatchPlayer()
     {
-        if (player.IsHidden) return false;
-        return Vector2.Distance(rigidbody2d.position, player.transform.position) <= catchDistance;
+        if (Player.IsHidden) return false;
+        return Vector2.Distance(Body.position, Player.transform.position) <= catchDistance;
     }
 
-    // Tints the enemy sprite to show what it is doing.
-    void UpdateColor()
+    // Moves one step toward a target and turns to face it.
+    // Returns true once the enemy has reached the target.
+    public bool MoveToward(Vector2 target, float moveSpeed)
     {
-        if (sprite == null) return;
-        sprite.color = state == State.Chase ? chaseColor
-                     : state == State.Search ? searchColor
-                     : patrolColor;
+        Vector2 current = Body.position;
+        Vector2 offset = target - current;
+        if (offset.sqrMagnitude < 0.0001f) return true;   // Already there
+
+        Facing = offset.normalized;   // Look toward where we are going
+        Body.MovePosition(Vector2.MoveTowards(current, target, moveSpeed * Time.fixedDeltaTime));
+        return false;
+    }
+
+    // Tints the enemy sprite. Each state calls this to show what it is doing.
+    public void SetColor(Color color)
+    {
+        if (sprite != null) sprite.color = color;
     }
 
     // Draws the vision cone in the Scene view when the enemy is selected.
     void OnDrawGizmosSelected()
     {
-        Vector3 forward = Application.isPlaying ? (Vector3)facing : (vertical ? Vector3.up : Vector3.right);
+        Vector3 forward = Application.isPlaying ? (Vector3)Facing : (vertical ? Vector3.up : Vector3.right);
         Vector3 origin = transform.position;
 
         Gizmos.color = Color.yellow;
