@@ -119,6 +119,18 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!114 &165318382 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1613142625458850288, guid: 6ac391c5e8f945f448197ef812122eba,
+    type: 3}
+  m_PrefabInstance: {fileID: 3502479361153894010}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52875f767fa27474d8fc5465aeb78776, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlashlightController
 --- !u!1 &281811833
 GameObject:
   m_ObjectHideFlags: 0
@@ -5722,6 +5734,11 @@ PrefabInstance:
       propertyPath: chaseSpeed
       value: 1.5
       objectReference: {fileID: 0}
+    - target: {fileID: 2374135701966671087, guid: b35fb80092298854684125a91c81834a,
+        type: 3}
+      propertyPath: flashlight
+      value: 
+      objectReference: {fileID: 165318382}
     - target: {fileID: 2374135701966671087, guid: b35fb80092298854684125a91c81834a,
         type: 3}
       propertyPath: viewDistance
