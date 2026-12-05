@@ -10,8 +10,9 @@ public class PlayerController : MonoBehaviour
     public InputAction MoveAction;
     Rigidbody2D rigidbody2d;
 
-    public int maxFear = 10;                                 // Fear value at which the bar is full
-    public int fear { get { return currentFear; } }          // Read-only access to the current fear
+    public int maxFear = 4;
+    public int fear { get { return currentFear; } }
+
 
     int currentFear = 0;
     Vector2 move;                 // The movement direction read from the input this frame

@@ -7,6 +7,7 @@ using UnityEngine.SceneManagement;
 [RequireComponent(typeof(EnemyVision))]
 public class EnemyController : MonoBehaviour
 {
+
     // --- Patrol settings (used by PatrolState) ---
     public float changeTime = 4.0f;   // Seconds walking in one direction before turning around
     public bool vertical;             // Tick to patrol up/down instead of left/right
@@ -47,6 +48,12 @@ public class EnemyController : MonoBehaviour
     EnemyState currentState;
     bool caught;   // True once the player is caught, so we only reload once
 
+
+    public FlashlightController flashlight;
+    float timer;
+    int direction = 1;
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         Body = GetComponent<Rigidbody2D>();
@@ -68,15 +75,21 @@ public class EnemyController : MonoBehaviour
     {
         if (Player == null || caught) return;
 
-        if (CanCatchPlayer())
-        {
-            caught = true;
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);   // Restart the scene
-            return;
-        }
-
-        currentState.Tick();
+    // Freeze the enemy when the flashlight hits it
+    if (flashlight.IsLighting(transform.position))
+    {
+        return;
     }
+
+    // Check if the enemy catches the player
+    if (CanCatchPlayer())
+    {
+        caught = true;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        return;
+    }
+
+    currentState.Tick();
 
     // Switches to another state and lets it set itself up.
     public void ChangeState(EnemyState newState)
@@ -121,4 +134,5 @@ public class EnemyController : MonoBehaviour
     {
         if (sprite != null) sprite.color = color;
     }
+}
 }
