@@ -74,22 +74,24 @@ public class EnemyController : MonoBehaviour
     void FixedUpdate()
     {
         if (Player == null || caught) return;
+    
+        // Freeze the enemy when the flashlight hits it
+        if (flashlight.IsLighting(transform.position))
+        {
+            return;
+        }
 
-    // Freeze the enemy when the flashlight hits it
-    if (flashlight.IsLighting(transform.position))
-    {
-        return;
+        // Check if the enemy catches the player
+        if (CanCatchPlayer())
+        {
+            caught = true;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            return;
+        }
+        
+        currentState.Tick();
+
     }
-
-    // Check if the enemy catches the player
-    if (CanCatchPlayer())
-    {
-        caught = true;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-        return;
-    }
-
-    currentState.Tick();
 
     // Switches to another state and lets it set itself up.
     public void ChangeState(EnemyState newState)
@@ -134,5 +136,4 @@ public class EnemyController : MonoBehaviour
     {
         if (sprite != null) sprite.color = color;
     }
-}
 }
