@@ -188,6 +188,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c095d3a59d11c0439d55d4b2fcaa4eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIHandler
+--- !u!61 &306587150 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 7751694908523679823, guid: 9027ba8d694d5754d9bc38168523b821,
+    type: 3}
+  m_PrefabInstance: {fileID: 5486097264413256584}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -409,6 +415,91 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &943549494
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5704510121080416709, guid: a2e331027fe3048e687cee6ecb003189,
+        type: 3}
+      propertyPath: shadowZone
+      value: 
+      objectReference: {fileID: 306587150}
+    - target: {fileID: 5989080910813471230, guid: a2e331027fe3048e687cee6ecb003189,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -6.936009
+      objectReference: {fileID: 0}
+    - target: {fileID: 5989080910813471230, guid: a2e331027fe3048e687cee6ecb003189,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.6794972
+      objectReference: {fileID: 0}
+    - target: {fileID: 5989080910813471230, guid: a2e331027fe3048e687cee6ecb003189,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5989080910813471230, guid: a2e331027fe3048e687cee6ecb003189,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5989080910813471230, guid: a2e331027fe3048e687cee6ecb003189,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5989080910813471230, guid: a2e331027fe3048e687cee6ecb003189,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5989080910813471230, guid: a2e331027fe3048e687cee6ecb003189,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5989080910813471230, guid: a2e331027fe3048e687cee6ecb003189,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5989080910813471230, guid: a2e331027fe3048e687cee6ecb003189,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5989080910813471230, guid: a2e331027fe3048e687cee6ecb003189,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6507268365673614772, guid: a2e331027fe3048e687cee6ecb003189,
+        type: 3}
+      propertyPath: m_Name
+      value: Lamp
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a2e331027fe3048e687cee6ecb003189, type: 3}
+--- !u!114 &943549495 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8703205384722631649, guid: a2e331027fe3048e687cee6ecb003189,
+    type: 3}
+  m_PrefabInstance: {fileID: 943549494}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be7d531ecd0de49528784d5b38b7b668, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LampZone
 --- !u!1 &1385564750
 GameObject:
   m_ObjectHideFlags: 0
@@ -5370,6 +5461,18 @@ Transform:
   - {fileID: 1385564751}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1796187859 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1613142625458850288, guid: 6ac391c5e8f945f448197ef812122eba,
+    type: 3}
+  m_PrefabInstance: {fileID: 3502479361153894010}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52875f767fa27474d8fc5465aeb78776, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlashlightController
 --- !u!1001 &3502479361153894010
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5388,6 +5491,16 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerCharacter
       objectReference: {fileID: 0}
+    - target: {fileID: 2740793561507403105, guid: 6ac391c5e8f945f448197ef812122eba,
+        type: 3}
+      propertyPath: lamp
+      value: 
+      objectReference: {fileID: 943549495}
+    - target: {fileID: 2740793561507403105, guid: 6ac391c5e8f945f448197ef812122eba,
+        type: 3}
+      propertyPath: shadowZone
+      value: 
+      objectReference: {fileID: 306587150}
     - target: {fileID: 4918745262609182437, guid: 6ac391c5e8f945f448197ef812122eba,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -5592,6 +5705,11 @@ PrefabInstance:
       propertyPath: speed
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2374135701966671087, guid: b35fb80092298854684125a91c81834a,
+        type: 3}
+      propertyPath: flashlight
+      value: 
+      objectReference: {fileID: 1796187859}
     - target: {fileID: 7090583239353487203, guid: b35fb80092298854684125a91c81834a,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -5664,3 +5782,4 @@ SceneRoots:
   - {fileID: 5486097264413256584}
   - {fileID: 281811835}
   - {fileID: 7484734200445319380}
+  - {fileID: 943549494}
