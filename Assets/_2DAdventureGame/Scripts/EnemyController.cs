@@ -50,8 +50,6 @@ public class EnemyController : MonoBehaviour
 
 
     public FlashlightController flashlight;
-    float timer;
-    int direction = 1;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -59,6 +57,7 @@ public class EnemyController : MonoBehaviour
         Body = GetComponent<Rigidbody2D>();
         Player = FindFirstObjectByType<PlayerController>();
         Vision = GetComponent<EnemyVision>();
+        if (flashlight == null) flashlight = FindFirstObjectByType<FlashlightController>();
         if (sprite == null) sprite = GetComponentInChildren<SpriteRenderer>();
 
         // Create each state once and keep it
@@ -74,9 +73,9 @@ public class EnemyController : MonoBehaviour
     void FixedUpdate()
     {
         if (Player == null || caught) return;
-    
+
         // Freeze the enemy when the flashlight hits it
-        if (flashlight.IsLighting(transform.position))
+        if (flashlight != null && flashlight.IsLighting(transform.position))
         {
             return;
         }
