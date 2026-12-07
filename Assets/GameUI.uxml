@@ -4,4 +4,9 @@
             <ui:VisualElement name="FearBar" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/_2DAdventureGame/Art/Ruby/UI/UIHealthBar.png?fileID=21300000&amp;guid=be3322f3a1dbc6e44b25b63f3bb91e16&amp;type=3#UIHealthBar&quot;); width: 205px;"/>
         </ui:VisualElement>
     </ui:VisualElement>
+    <ui:VisualElement name="BatteryBarBackground" style="flex-grow: 0; background-image: url(&quot;project://database/Assets/_2DAdventureGame/Art/SugarLand/UI/UIHealthFrame.png?fileID=21300000&amp;guid=587ae468f8de9ec419f7f86c5433bcbf&amp;type=3#UIHealthFrame&quot;); -unity-background-scale-mode: scale-to-fit; width: 372px; height: 263px; position: absolute; top: 0; left: auto; right: 0;">
+        <ui:VisualElement name="BatteryBarContainer" style="flex-grow: 1; top: 97px; right: 153px; position: absolute; background-image: none;">
+            <ui:VisualElement name="BatteryBar" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/_2DAdventureGame/Art/SugarLand/UI/UIHealthBar.png?fileID=21300000&amp;guid=b28ee55f43291f14ab9219808f397b88&amp;type=3#UIHealthBar&quot;); width: 200px; height: 68px; position: absolute; left: -59px; top: -2px;"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
 </ui:UXML>
