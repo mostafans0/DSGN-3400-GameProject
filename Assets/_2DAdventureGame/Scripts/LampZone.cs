@@ -1,67 +1,41 @@
 using UnityEngine;
 
+// A lamp. It only answers questions about its light: is the player inside its range,
+// and is an obstacle blocking the light? The fear change is handled by PlayerLightDetector.
+// The lamp object needs a Collider2D that covers the area the lamp lights up.
 public class LampZone : MonoBehaviour
 {
-    public LayerMask obstacles;
-    float timer;
+    public LayerMask obstacles;   // Layers that block the lamp's light
+    Collider2D lampCollider;
 
-    // decrease fear when player stays inside lamp light using the timer
-    void OnTriggerStay2D(Collider2D other)
+    void Awake()
     {
-        // check if the object colliding is the player
-        PlayerController player = other.GetComponent<PlayerController>();
-
-        // if player recieves light
-        if (player != null && IsInLight(player.transform))
-        {
-            // the time spent in light calc
-            timer += Time.fixedDeltaTime;
-
-            // decrease fear every 2 seconds
-            if (timer >= 2f)
-            {
-                player.ChangeFear(-1);
-                timer = 0;
-            }
-        }
-        else
-        {
-            timer = 0;
-        }
+        lampCollider = GetComponent<Collider2D>();
     }
 
-    // when player leaves lamp area the timer is reset
-    void OnTriggerExit2D(Collider2D other)
-    {
-        if (other.GetComponent<PlayerController>() != null)
-            timer = 0;
-    }
-
-    // checks if the player overlaps with lamp collider
+    // Checks if the player is inside the lamp's area
     public bool IsInRange(Transform player)
     {
-        return GetComponent<Collider2D>()
-               .OverlapPoint(player.position);
+        return lampCollider != null && lampCollider.OverlapPoint(player.position);
     }
 
-    // checks if an obstacle blocks the light
+    // Checks if an obstacle blocks the light between the lamp and the player.
+    // A line is drawn from the lamp to the player; if it hits an obstacle, the light doesn't pass.
     public bool IsBlocked(Transform player)
     {
-        // if true then draws a line cast from lamp to player
-        // if line collides with obstacle it doesnt pass light on this line
         return Physics2D.Linecast(
             transform.position,
             player.position,
             obstacles).collider != null;
     }
 
-    // check if played is in light area
+    // The player is lit if they are in range and nothing blocks the light
     public bool IsInLight(Transform player)
     {
         return IsInRange(player) && !IsBlocked(player);
     }
 
-    // check if played is in shadow area of an obstavle
+    // The player is in a cast shadow if they are in range but an obstacle blocks the light
     public bool IsInCastShadow(Transform player)
     {
         return IsInRange(player) && IsBlocked(player);

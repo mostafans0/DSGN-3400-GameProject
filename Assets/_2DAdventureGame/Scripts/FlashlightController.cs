@@ -8,6 +8,13 @@ public class FlashlightController : MonoBehaviour
     public LayerMask obstacles;
 
     public float battery = 4f;
+    public float maxBattery = 4f;   //The battery value that counts as a full bar
+
+    // Show the starting battery on the bar
+    void Start()
+    {
+        UpdateBatteryBar();
+    }
 
     // controls flashlight rotation, activation and battery
     void Update()
@@ -35,6 +42,16 @@ public class FlashlightController : MonoBehaviour
         if (flashlight.enabled)
         {
             battery = Mathf.Max(0, battery - Time.deltaTime / 30f);
+            UpdateBatteryBar();
+        }
+    }
+
+    // Sends the battery level to the UI bar as a value between 0 and 1
+    void UpdateBatteryBar()
+    {
+        if (UIHandler.instance != null)
+        {
+            UIHandler.instance.SetBatteryValue(Mathf.Clamp01(battery / maxBattery));
         }
     }
 
