@@ -55,6 +55,19 @@ public class FlashlightController : MonoBehaviour
         }
     }
 
+    // True when the battery is full
+    public bool IsFull
+    {
+        get { return battery >= maxBattery; }
+    }
+
+    // Adds battery (for example from a battery cell), never above the maximum
+    public void AddBattery(float amount)
+    {
+        battery = Mathf.Min(maxBattery, battery + amount);
+        UpdateBatteryBar();   // Refill the UI bar
+    }
+
     // Check whether a target is inside the flashlight beam
     public bool IsLighting(Vector2 target)
     {
