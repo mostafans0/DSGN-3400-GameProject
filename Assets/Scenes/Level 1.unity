@@ -1006,7 +1006,7 @@ PrefabInstance:
     - target: {fileID: 6357041195006782654, guid: 42d0cf9a7f8c46e42b439752824ef9ce,
         type: 3}
       propertyPath: rechargeAmount
-      value: 1
+      value: 1.4
       objectReference: {fileID: 0}
     - target: {fileID: 9069349474206804225, guid: 42d0cf9a7f8c46e42b439752824ef9ce,
         type: 3}
@@ -29595,7 +29595,7 @@ PrefabInstance:
     - target: {fileID: 6357041195006782654, guid: 42d0cf9a7f8c46e42b439752824ef9ce,
         type: 3}
       propertyPath: rechargeAmount
-      value: 1
+      value: 1.4
       objectReference: {fileID: 0}
     - target: {fileID: 9069349474206804225, guid: 42d0cf9a7f8c46e42b439752824ef9ce,
         type: 3}
@@ -29668,7 +29668,7 @@ PrefabInstance:
     - target: {fileID: 6357041195006782654, guid: 42d0cf9a7f8c46e42b439752824ef9ce,
         type: 3}
       propertyPath: rechargeAmount
-      value: 1
+      value: 1.4
       objectReference: {fileID: 0}
     - target: {fileID: 9069349474206804225, guid: 42d0cf9a7f8c46e42b439752824ef9ce,
         type: 3}
