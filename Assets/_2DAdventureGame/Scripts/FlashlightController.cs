@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.SceneManagement;
 
 public class FlashlightController : MonoBehaviour
 {
@@ -66,6 +67,12 @@ public class FlashlightController : MonoBehaviour
     {
         battery = Mathf.Min(maxBattery, battery + amount);
         UpdateBatteryBar();   // Refill the UI bar
+
+        if (battery >= maxBattery)
+        {
+            
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);   // Restart the scene
+        }
     }
 
     // Check whether a target is inside the flashlight beam
