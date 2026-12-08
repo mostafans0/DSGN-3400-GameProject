@@ -215,6 +215,11 @@ PrefabInstance:
       propertyPath: changeTime
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 2374135701966671087, guid: b35fb80092298854684125a91c81834a,
+        type: 3}
+      propertyPath: flashlight
+      value: 
+      objectReference: {fileID: 3502479361153894012}
     - target: {fileID: 7090583239353487203, guid: b35fb80092298854684125a91c81834a,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -29466,7 +29471,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1920977071}
   - component: {fileID: 1920977072}
-  m_Layer: 7
+  m_Layer: 2
   m_Name: Camera Confiner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29800,6 +29805,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53b2471c4e88d844ea59845bf56471c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+--- !u!114 &3502479361153894012 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1613142625458850288, guid: 6ac391c5e8f945f448197ef812122eba,
+    type: 3}
+  m_PrefabInstance: {fileID: 3502479361153894010}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52875f767fa27474d8fc5465aeb78776, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlashlightController
 --- !u!4 &3502479361153894016 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4918745262609182437, guid: 6ac391c5e8f945f448197ef812122eba,
