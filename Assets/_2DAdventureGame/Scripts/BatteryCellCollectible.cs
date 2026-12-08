@@ -4,7 +4,7 @@ using UnityEngine;
 // The object needs a Collider2D with "Is Trigger" ticked and a SpriteRenderer with the battery cell image.
 public class BatteryCellCollectible : MonoBehaviour
 {
-    public float rechargeAmount = 2f;    // Battery units restored
+    public float rechargeAmount = 1f;    // Battery units restored
     public bool onlyWhenNeeded = true;   // If ticked, the cell stays put while the battery is full
 
     // Runs every physics frame while something is touching the cell.
