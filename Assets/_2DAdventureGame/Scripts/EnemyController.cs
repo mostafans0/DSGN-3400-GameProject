@@ -52,11 +52,14 @@ public class EnemyController : MonoBehaviour
     EnemyState currentState;
     bool caught;   // True once the player is caught, so we only reload once
 
+    public EnemyAudio Audio { get; private set; }
+    public EnemyState LastState { get; private set; }
     void Start()
     {
         Body = GetComponent<Rigidbody2D>();
         Player = FindFirstObjectByType<PlayerController>();
         Vision = GetComponent<EnemyVision>();
+        Audio = GetComponent<EnemyAudio>();
         if (sprite == null) sprite = GetComponentInChildren<SpriteRenderer>();
         if (flashlight == null) flashlight = FindFirstObjectByType<FlashlightController>();
 
@@ -96,6 +99,7 @@ public class EnemyController : MonoBehaviour
     // Switches to another state and lets it set itself up.
     public void ChangeState(EnemyState newState)
     {
+        LastState = currentState;
         currentState = newState;
         currentState.Enter();
     }

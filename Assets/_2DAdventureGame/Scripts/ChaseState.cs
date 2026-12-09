@@ -7,6 +7,12 @@ public class ChaseState : EnemyState
     public override void Enter()
     {
         enemy.SetColor(enemy.chaseColor);
+
+        // Play the chase sound each time a chase starts, but not when the enemy just unfreezes
+        if (enemy.Audio != null && enemy.LastState != enemy.Frozen)
+        {
+            enemy.Audio.PlayChase();
+        }
     }
 
     public override void Tick()
