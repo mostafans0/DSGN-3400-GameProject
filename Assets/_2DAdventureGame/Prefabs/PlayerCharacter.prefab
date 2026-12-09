@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 288557547516180517}
   - component: {fileID: 7018228288835844530}
   - component: {fileID: 2740793561507403105}
+  - component: {fileID: 1595190108015604260}
   m_Layer: 0
   m_Name: PlayerCharacter
   m_TagString: Untagged
@@ -160,7 +161,6 @@ MonoBehaviour:
     m_Flags: 0
     m_Priority: 0
   maxFear: 10
-  timeInvincible: 2
   bodySprite: {fileID: 0}
   hiddenAlpha: 0.45
 --- !u!50 &288557547516180517
@@ -248,12 +248,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 959a15d96aa7e4ea3952b74609129922, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLightDetector
-  lamp: {fileID: 0}
-  shadowZone: {fileID: 0}
+  lamps: []
   flashlight: {fileID: 1613142625458850288}
   flashlightCountsAsLight: 0
+  secondsPerFearUp: 4
+  secondsPerFearDown: 2
   inLight: 1
   inShadow: 0
+  isHidden: 0
+--- !u!114 &1595190108015604260
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 883256655804905307}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f494e28476e69643a1d25f955e75902, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerFootsteps
+  heartbeatClip: {fileID: 8300000, guid: aa4bf098d80b3db4ca131f374d777d41, type: 3}
+  maxVolume: 0.1
+  fadeInTime: 0
+  fadeOutTime: 0
 --- !u!1 &9082023197791658350
 GameObject:
   m_ObjectHideFlags: 0
@@ -356,3 +374,4 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   battery: 4
+  maxBattery: 4
