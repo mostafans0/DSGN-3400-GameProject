@@ -136,7 +136,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 9.62, y: 7.6}
+    oldSize: {x: 12.025, y: 9.5}
     newSize: {x: 9.62, y: 7.6}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -185,7 +185,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
   changeTime: 4
   vertical: 0
-  speed: 1.5
+  speed: 1.7
   chaseSpeed: 1.5
   searchTime: 3
   catchDistance: 0.6

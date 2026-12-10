@@ -29728,6 +29728,11 @@ PrefabInstance:
       propertyPath: battery
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1613142625458850288, guid: 6ac391c5e8f945f448197ef812122eba,
+        type: 3}
+      propertyPath: nextScene
+      value: Level 2
+      objectReference: {fileID: 0}
     - target: {fileID: 2204741339217540093, guid: 6ac391c5e8f945f448197ef812122eba,
         type: 3}
       propertyPath: m_LightType
