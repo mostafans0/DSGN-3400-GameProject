@@ -158,6 +158,46 @@ MonoBehaviour:
       m_Groups: 
       m_Action: Move
       m_Flags: 8
+    - m_Name: 2D Vector
+      m_Id: 62baf8b9-d0fe-44de-a003-7fc6a6bf5b2d
+      m_Path: 2DVector
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Move
+      m_Flags: 4
+    - m_Name: up
+      m_Id: 88caa68d-2033-4ab7-9885-c37c1c0f727a
+      m_Path: <Keyboard>/w
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Move
+      m_Flags: 8
+    - m_Name: down
+      m_Id: 0f9dc4c4-e077-42a0-ba2f-f5df5e67eb5b
+      m_Path: <Keyboard>/s
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Move
+      m_Flags: 8
+    - m_Name: left
+      m_Id: f7827c78-44c3-492a-8362-aaa1c7dc007e
+      m_Path: <Keyboard>/a
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Move
+      m_Flags: 8
+    - m_Name: right
+      m_Id: 818072ad-1dfe-44b7-ad11-865a30d256bb
+      m_Path: <Keyboard>/d
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Move
+      m_Flags: 8
     m_Flags: 0
     m_Priority: 0
   maxFear: 10
@@ -228,7 +268,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2.61, y: 4.38}
+    oldSize: {x: 15.3529415, y: 25.764706}
     newSize: {x: 2.61, y: 4.38}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -375,3 +415,6 @@ MonoBehaviour:
     m_Bits: 128
   battery: 4
   maxBattery: 4
+  collectedCells: 0
+  requiredCells: 3
+  nextScene: 
