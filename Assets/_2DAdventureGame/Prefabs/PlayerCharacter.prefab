@@ -291,8 +291,8 @@ MonoBehaviour:
   lamps: []
   flashlight: {fileID: 1613142625458850288}
   flashlightCountsAsLight: 0
-  secondsPerFearUp: 4
-  secondsPerFearDown: 2
+  secondsPerFearUp: 2
+  secondsPerFearDown: 4
   inLight: 1
   inShadow: 0
   isHidden: 0
@@ -309,7 +309,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFootsteps
   heartbeatClip: {fileID: 8300000, guid: aa4bf098d80b3db4ca131f374d777d41, type: 3}
-  maxVolume: 0.1
+  maxVolume: 0.4
   fadeInTime: 0
   fadeOutTime: 0
 --- !u!1 &9082023197791658350
