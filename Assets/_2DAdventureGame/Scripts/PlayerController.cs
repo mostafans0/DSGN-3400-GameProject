@@ -38,6 +38,7 @@ public class PlayerController : MonoBehaviour
     {
         // Read the movement direction (for example (1, 0) when pressing right)
         move = MoveAction.ReadValue<Vector2>();
+        move = Vector2.ClampMagnitude(move, 1f);
 
         // Make the sprite see-through while hidden so the player can see the effect
         if (bodySprite != null)
