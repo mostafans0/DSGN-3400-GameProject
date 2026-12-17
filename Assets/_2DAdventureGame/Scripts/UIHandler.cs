@@ -6,6 +6,14 @@ public class UIHandler : MonoBehaviour
 {
     public static UIHandler instance { get; private set; }
 
+    public Sprite fearLow;
+    public Sprite fearMedium;
+    public Sprite fearHigh;
+
+    public Sprite batteryLow;
+    public Sprite batteryMedium;
+    public Sprite batteryFull;
+
     private Label m_WinText;
     private VisualElement m_Fearbar;
     private VisualElement m_Batterybar;
@@ -25,10 +33,10 @@ public class UIHandler : MonoBehaviour
         UIDocument uiDocument = GetComponent<UIDocument>();
 
         m_Fearbar = uiDocument.rootVisualElement
-            .Q<VisualElement>("FearBar");
+            .Q<VisualElement>("FearBarBackground");
 
         m_Batterybar = uiDocument.rootVisualElement
-            .Q<VisualElement>("BatteryBar");
+            .Q<VisualElement>("BatteryBarBackground");
 
         m_Cellbar = uiDocument.rootVisualElement
             .Q<VisualElement>("BatteryCellBar");
@@ -37,7 +45,7 @@ public class UIHandler : MonoBehaviour
             .Q<Label>("Level3Text");
 
         SetFearValue(0f);
-        SetBatteryValue(m_BatteryValue);
+        SetBatteryValue(1f);
         SetCellValue(m_CellValue);
 
         if (m_Level3Text != null)
@@ -58,18 +66,32 @@ public class UIHandler : MonoBehaviour
 
     public void SetFearValue(float percentage)
     {
-        if (m_Fearbar != null)
-            m_Fearbar.style.width =
-                Length.Percent(100 * percentage);
+        if (percentage < 1f / 3f)
+            m_Fearbar.style.backgroundImage =
+                new StyleBackground(fearLow);
+
+        else if (percentage < 2f / 3f)
+            m_Fearbar.style.backgroundImage =
+                new StyleBackground(fearMedium);
+
+        else
+            m_Fearbar.style.backgroundImage =
+                new StyleBackground(fearHigh);
     }
 
     public void SetBatteryValue(float percentage)
     {
-        m_BatteryValue = percentage;
+        if (percentage < 1f / 3f)
+            m_Batterybar.style.backgroundImage =
+                new StyleBackground(batteryLow);
 
-        if (m_Batterybar != null)
-            m_Batterybar.style.width =
-                Length.Percent(100 * percentage);
+        else if (percentage < 2f / 3f)
+            m_Batterybar.style.backgroundImage =
+                new StyleBackground(batteryMedium);
+
+        else
+            m_Batterybar.style.backgroundImage =
+                new StyleBackground(batteryFull);
     }
 
     // Update collected battery cells
