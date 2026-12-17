@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-
+[DefaultExecutionOrder(-100)]
 public class UIHandler : MonoBehaviour
 {
     public static UIHandler instance { get; private set; }
@@ -81,6 +81,8 @@ public class UIHandler : MonoBehaviour
 
     public void SetBatteryValue(float percentage)
     {
+        if (m_Batterybar == null) return;
+
         if (percentage < 1f / 3f)
             m_Batterybar.style.backgroundImage =
                 new StyleBackground(batteryLow);
