@@ -34,6 +34,9 @@ public class LockedCloset : MonoBehaviour
 
     void OpenKeypad()
     {
+        if (Level1PuzzleManager.instance != null)
+            Level1PuzzleManager.instance.HideMessage();
+
         keypadPanel.SetActive(true);
         if (codeInputField != null)
         {
@@ -48,6 +51,9 @@ public class LockedCloset : MonoBehaviour
     {
         if (keypadPanel != null)
             keypadPanel.SetActive(false);
+
+        if (playerInRange && !isUnlocked && Level1PuzzleManager.instance != null)
+            Level1PuzzleManager.instance.ShowMessage("Locked Closet", "Press [E] to enter the 6-digit code.");
     }
 
     // Hook this up to your "Submit" button's OnClick() event
