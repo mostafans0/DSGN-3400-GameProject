@@ -136,17 +136,12 @@ public class FlashlightController : MonoBehaviour
     // Collect battery cells
     public void CollectBatteryCell(float amount)
     {
-        if (collectedCells >= requiredCells)
-            return;
-
         AddBattery(amount);
 
-        collectedCells++;
-        UpdateCellBar();
-
-        if (collectedCells >= requiredCells)
+        if (collectedCells < requiredCells)
         {
-            StartCoroutine(CompleteLevel());
+            collectedCells++;
+            UpdateCellBar();
         }
     }
 
