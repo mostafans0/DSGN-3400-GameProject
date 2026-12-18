@@ -201,7 +201,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 36612202}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1671752729}
+        m_TargetAssemblyTypeName: LockedCloset, Assembly-CSharp
+        m_MethodName: SubmitCode
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &36612202
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -285,7 +297,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Level1PuzzleManager
   fullCode: 614703
-  nextScene: Level2
+  nextScene: Level 2
   hasMindArtifact: 0
   textBoxPanel: {fileID: 1405952965}
   titleText: {fileID: 769668781}
@@ -30469,7 +30481,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1405952966
 RectTransform:
   m_ObjectHideFlags: 0
@@ -30725,7 +30737,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1536528005}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1671752729}
+        m_TargetAssemblyTypeName: LockedCloset, Assembly-CSharp
+        m_MethodName: CloseKeypad
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1536528005
 MonoBehaviour:
   m_ObjectHideFlags: 0
