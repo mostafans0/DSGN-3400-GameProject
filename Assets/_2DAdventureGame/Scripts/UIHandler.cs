@@ -19,6 +19,7 @@ public class UIHandler : MonoBehaviour
     private VisualElement m_BatteryFill;
     private VisualElement m_Cellbar;
     private Label m_Level3Text;
+    private VisualElement m_BatteryWarning;
 
     private float m_BatteryValue = 1f;
     private float m_CellValue = 0f;
@@ -32,17 +33,14 @@ public class UIHandler : MonoBehaviour
     {
         UIDocument uiDocument = GetComponent<UIDocument>();
 
-        m_Fearbar = uiDocument.rootVisualElement
-            .Q<VisualElement>("FearBarBackground");
+        m_Fearbar = uiDocument.rootVisualElement.Q<VisualElement>("FearBarBackground");
 
-        m_BatteryFill = uiDocument.rootVisualElement
-            .Q<VisualElement>("BatteryFill");
+        m_BatteryFill = uiDocument.rootVisualElement.Q<VisualElement>("BatteryFill");
 
-        m_Cellbar = uiDocument.rootVisualElement
-            .Q<VisualElement>("BatteryCellBar");
+        m_Cellbar = uiDocument.rootVisualElement.Q<VisualElement>("BatteryCellBar");
 
-        m_Level3Text = uiDocument.rootVisualElement
-            .Q<Label>("Level3Text");
+        m_Level3Text = uiDocument.rootVisualElement.Q<Label>("Level3Text");
+        m_BatteryWarning = uiDocument.rootVisualElement.Q<VisualElement>("BatteryWarningIcon");
 
         SetFearValue(0f);
         SetBatteryValue(m_BatteryValue);
@@ -51,8 +49,7 @@ public class UIHandler : MonoBehaviour
         if (m_Level3Text != null)
             m_Level3Text.style.display = DisplayStyle.None;
 
-        m_WinText = uiDocument.rootVisualElement
-            .Q<Label>("WinText");
+        m_WinText = uiDocument.rootVisualElement.Q<Label>("WinText");
 
         if (m_WinText != null)
             m_WinText.style.display = DisplayStyle.None;
@@ -81,14 +78,24 @@ public class UIHandler : MonoBehaviour
     {
         m_BatteryValue = Mathf.Clamp01(percentage);
 
-        if (m_BatteryFill == null) return;
+        bool isLow = m_BatteryValue <= 0.25f;
 
-        m_BatteryFill.style.width = Length.Percent(100f * m_BatteryValue);
+        if (m_BatteryFill != null)
+        {
+            m_BatteryFill.style.width = Length.Percent(100f * m_BatteryValue);
 
-        // Switch to warning color when below 25%
-        m_BatteryFill.style.backgroundColor = m_BatteryValue <= 0.25f
-            ? batteryLowColor
-            : batteryNormalColor;
+            // Switch to warning color when at or below 25%
+            m_BatteryFill.style.backgroundColor = isLow
+                ? batteryLowColor
+                : batteryNormalColor;
+        }
+
+        if (m_BatteryWarning != null)
+        {
+            m_BatteryWarning.style.display = isLow
+                ? DisplayStyle.Flex
+                : DisplayStyle.None;
+        }
     }
 
     // Update collected battery cells

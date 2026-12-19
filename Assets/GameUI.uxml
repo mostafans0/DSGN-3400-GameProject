@@ -2,10 +2,11 @@
     <ui:Label text="Body left" name="Level3Text" style="display: none; -unity-text-align: upper-center; font-size: 40px; -unity-font-style: normal; color: rgb(228, 191, 255); position: absolute; top: 55%; left: 0%; right: 0%; align-items: center; -unity-font-definition: resource(&quot;FlatSkin/Font/Roboto-Thin&quot;);"/>
     <ui:Label text="Soul Recovered" name="WinText" style="display: none; -unity-text-align: upper-center; font-size: 80px; -unity-font-style: bold; color: rgb(249, 255, 167); position: absolute; top: 40%; left: 0%; right: 0%; align-items: center; -unity-font-definition: resource(&quot;FlatSkin/Font/Roboto-Bold&quot;);"/>
     <ui:VisualElement name="FearBarBackground" style="flex-grow: 0; background-image: url(&quot;project://database/Assets/_2DAdventureGame/Assets/FearLow.PNG?fileID=21300000&amp;guid=0ffe867d300224440b1097f757607d16&amp;type=3#FearLow&quot;); width: 448px; height: 167px; -unity-background-scale-mode: scale-to-fit; display: flex; background-size: 350px 100%;"/>
-    <ui:VisualElement name="BatteryContainer" style="flex-grow: 1; width: 395px; height: 175px; position: absolute; top: -43px; right: -1px;">
-        <ui:VisualElement name="BatteryFillTrack" style="flex-grow: 1; position: absolute; left: 0; right: 0; top: 0; bottom: 0;">
-            <ui:VisualElement name="BatteryFill" style="flex-grow: 1; width: 240px; height: 44px; background-color: rgb(247, 198, 110); position: absolute; top: 121px; left: 107px;"/>
+    <ui:VisualElement name="BatteryContainer" style="flex-grow: 1; width: 468px; height: 217px; position: absolute; top: -44px; right: -1px;">
+        <ui:VisualElement name="BatteryFillTrack" style="flex-grow: 1; position: absolute; left: 105px; right: 120px; top: 119px; bottom: 50px;">
+            <ui:VisualElement name="BatteryFill" style="flex-grow: 1; width: 240px; height: 44px; background-color: rgb(247, 198, 110); position: absolute; top: 4px; left: 1px;"/>
         </ui:VisualElement>
         <ui:VisualElement name="BatteryFrame" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/_2DAdventureGame/Assets/BatteryFrame.png?fileID=2800000&amp;guid=6aeaec0bb48ff3946a98659190bc2829&amp;type=3#BatteryFrame&quot;); -unity-background-scale-mode: scale-to-fit; position: absolute; height: 274px; width: 536px; top: 3px; left: -98px;"/>
+        <ui:VisualElement name="BatteryWarningIcon" style="flex-grow: 1; position: absolute; height: 130px; width: 102px; top: 79px; left: auto; background-image: url(&quot;project://database/Assets/_2DAdventureGame/Assets/BatteryWarningIcon.png?fileID=2800000&amp;guid=0ecf163a33562874ca88c36901410f29&amp;type=3#BatteryWarningIcon&quot;); -unity-background-scale-mode: scale-to-fit; right: 17px; display: none;"/>
     </ui:VisualElement>
 </ui:UXML>
