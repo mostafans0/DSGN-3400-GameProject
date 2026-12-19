@@ -32,7 +32,8 @@ public class Level1PuzzleManager : MonoBehaviour
     public GameObject artifactOverlay;
     public CanvasGroup overlayCanvasGroup;
     public RectTransform artifactImageTransform;
-    public TMPro.TextMeshProUGUI artifactTitleText;
+    public TextMeshProUGUI artifactTitleText;
+    public RectTransform artifactGlowTransform;
     public AudioClip artifactSfxClip; // Optional chime / whisper SFX
     public GameObject gameplayHud;
     public float openClosetPause = 0.5f;
@@ -105,7 +106,7 @@ public class Level1PuzzleManager : MonoBehaviour
         StartCoroutine(ArtifactCutsceneRoutine());
     }
 
-    System.Collections.IEnumerator ArtifactCutsceneRoutine()
+    IEnumerator ArtifactCutsceneRoutine()
     {
         // 1. Brief pause so the player sees the closet swing open
         yield return new WaitForSecondsRealtime(openClosetPause);
@@ -130,10 +131,14 @@ public class Level1PuzzleManager : MonoBehaviour
 
         Vector3 startScale = Vector3.one * 0.6f;
         Vector3 endScale = Vector3.one;
+
         if (artifactImageTransform != null)
             artifactImageTransform.localScale = startScale;
 
-        // 2. Fade in dark overlay + scale up MindArtifact
+        if (artifactGlowTransform != null)
+            artifactGlowTransform.localScale = startScale;
+
+        // 2. Fade in dark overlay + scale up MindArtifact & Glow
         float t = 0f;
         while (t < fadeInDuration)
         {
@@ -147,6 +152,9 @@ public class Level1PuzzleManager : MonoBehaviour
             if (artifactImageTransform != null)
                 artifactImageTransform.localScale = Vector3.Lerp(startScale, endScale, eased);
 
+            if (artifactGlowTransform != null)
+                artifactGlowTransform.localScale = Vector3.Lerp(startScale, endScale, eased);
+
             if (artifactTitleText != null)
             {
                 Color c = artifactTitleText.color;
@@ -157,23 +165,30 @@ public class Level1PuzzleManager : MonoBehaviour
             yield return null;
         }
 
-        // 3. Hold with a slow breathing pulse
+        // 3. Hold with a slow breathing pulse (glow pulses slightly wider)
         float holdTimer = 0f;
         while (holdTimer < holdDuration)
         {
             holdTimer += Time.unscaledDeltaTime;
+            float wave = Mathf.Sin(holdTimer * 3f);
+
             if (artifactImageTransform != null)
-            {
-                float pulse = 1f + Mathf.Sin(holdTimer * 3f) * 0.05f;
-                artifactImageTransform.localScale = Vector3.one * pulse;
-            }
+                artifactImageTransform.localScale = Vector3.one * (1f + wave * 0.05f);
+
+            if (artifactGlowTransform != null)
+                artifactGlowTransform.localScale = Vector3.one * (1f + wave * 0.12f);
+
             yield return null;
         }
 
-        // 4. Fade artifact & text out to solid black before loading Level 2
+        // 4. Fade artifact, glow & text out to solid black before loading Level 2
         t = 0f;
-        UnityEngine.UI.Image artifactImg = artifactImageTransform != null
-            ? artifactImageTransform.GetComponent<UnityEngine.UI.Image>()
+        Image artifactImg = artifactImageTransform != null
+            ? artifactImageTransform.GetComponent<Image>()
+            : null;
+
+        Image glowImg = artifactGlowTransform != null
+            ? artifactGlowTransform.GetComponent<Image>()
             : null;
 
         while (t < fadeOutDuration)
@@ -189,6 +204,13 @@ public class Level1PuzzleManager : MonoBehaviour
                 artifactImg.color = c;
             }
 
+            if (glowImg != null)
+            {
+                Color c = glowImg.color;
+                c.a = alpha;
+                glowImg.color = c;
+            }
+
             if (artifactTitleText != null)
             {
                 Color c = artifactTitleText.color;
@@ -200,6 +222,6 @@ public class Level1PuzzleManager : MonoBehaviour
         }
 
         Time.timeScale = 1f;
-        UnityEngine.SceneManagement.SceneManager.LoadScene(nextScene);
+        SceneManager.LoadScene(nextScene);
     }
 }
