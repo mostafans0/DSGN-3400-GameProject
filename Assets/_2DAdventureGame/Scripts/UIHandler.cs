@@ -6,21 +6,18 @@ public class UIHandler : MonoBehaviour
 {
     public static UIHandler instance { get; private set; }
 
-    public Sprite fearLow;
-    public Sprite fearMedium;
-    public Sprite fearHigh;
-
     [Header("Battery Colors")]
     public Color batteryNormalColor = new Color32(247, 198, 110, 255); // #F7C66E
     public Color batteryLowColor = new Color32(235, 92, 58, 255);      // Red-orange warning
 
     private Label m_WinText;
-    private VisualElement m_Fearbar;
+    private VisualElement m_FearFill;
     private VisualElement m_BatteryFill;
     private VisualElement m_Cellbar;
     private Label m_Level3Text;
     private VisualElement m_BatteryWarning;
 
+    private float m_FearValue = 0f;
     private float m_BatteryValue = 1f;
     private float m_CellValue = 0f;
 
@@ -33,16 +30,13 @@ public class UIHandler : MonoBehaviour
     {
         UIDocument uiDocument = GetComponent<UIDocument>();
 
-        m_Fearbar = uiDocument.rootVisualElement.Q<VisualElement>("FearBarBackground");
-
+        m_FearFill = uiDocument.rootVisualElement.Q<VisualElement>("FearFill");
         m_BatteryFill = uiDocument.rootVisualElement.Q<VisualElement>("BatteryFill");
-
         m_Cellbar = uiDocument.rootVisualElement.Q<VisualElement>("BatteryCellBar");
-
         m_Level3Text = uiDocument.rootVisualElement.Q<Label>("Level3Text");
         m_BatteryWarning = uiDocument.rootVisualElement.Q<VisualElement>("BatteryWarningIcon");
 
-        SetFearValue(0f);
+        SetFearValue(m_FearValue);
         SetBatteryValue(m_BatteryValue);
         SetCellValue(m_CellValue);
 
@@ -63,15 +57,10 @@ public class UIHandler : MonoBehaviour
 
     public void SetFearValue(float percentage)
     {
-        if (percentage < 1f / 3f)
-            m_Fearbar.style.backgroundImage =
-                new StyleBackground(fearLow);
-        else if (percentage < 2f / 3f)
-            m_Fearbar.style.backgroundImage =
-                new StyleBackground(fearMedium);
-        else
-            m_Fearbar.style.backgroundImage =
-                new StyleBackground(fearHigh);
+        m_FearValue = Mathf.Clamp01(percentage);
+
+        if (m_FearFill != null)
+            m_FearFill.style.width = Length.Percent(100f * m_FearValue);
     }
 
     public void SetBatteryValue(float percentage)

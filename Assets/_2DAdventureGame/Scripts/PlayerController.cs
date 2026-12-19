@@ -2,7 +2,6 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
-
 // Controls the player: movement, the fear value, and the hidden state.
 public class PlayerController : MonoBehaviour
 {
@@ -12,8 +11,10 @@ public class PlayerController : MonoBehaviour
 
     public int maxFear = 4;
     public int fear { get { return currentFear; } }
+    public float fearSmoothSpeed = 1f; // How fast the UI bar slides (units per second)
 
     int currentFear = 0;
+    float displayedFear = 0f;
     Vector2 move;                 // The movement direction read from the input this frame
 
     // --- Hiding ---
@@ -47,6 +48,21 @@ public class PlayerController : MonoBehaviour
             c.a = IsHidden ? hiddenAlpha : 1f;
             bodySprite.color = c;
         }
+
+        // Smoothly glide the fear bar toward currentFear
+        if (!Mathf.Approximately(displayedFear, currentFear))
+        {
+            displayedFear = Mathf.MoveTowards(displayedFear, currentFear, fearSmoothSpeed * Time.deltaTime);
+
+            if (UIHandler.instance != null)
+                UIHandler.instance.SetFearValue(displayedFear / (float)maxFear);
+
+            // Reset only once the bar actually finishes filling to 100%
+            if (displayedFear >= maxFear)
+            {
+                SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            }
+        }
     }
 
     void FixedUpdate()
@@ -79,15 +95,7 @@ public class PlayerController : MonoBehaviour
     // Changes the fear value. Positive numbers add fear, negative numbers reduce it.
     public void ChangeFear(int amount)
     {
-        // Keep the value between 0 and maxFear
         currentFear = Mathf.Clamp(currentFear + amount, 0, maxFear);
-        // Update the UI bar with a value between 0 and 1
-        UIHandler.instance.SetFearValue(currentFear / (float)maxFear);
-
-        if (currentFear >= maxFear)
-        {
-            // The player is too scared and loses the game
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);   // Restart the scene
-        }
+        Debug.Log($"Fear: {currentFear} / {maxFear} ({(currentFear / (float)maxFear) * 100f}%)");
     }
 }
