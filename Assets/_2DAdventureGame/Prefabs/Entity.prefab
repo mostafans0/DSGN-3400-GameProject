@@ -185,8 +185,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
   changeTime: 4
   vertical: 0
-  speed: 1.7
-  chaseSpeed: 1.5
+  speed: 1.5
+  chaseSpeed: 2
   searchTime: 3
   catchDistance: 0.6
   flashlight: {fileID: 0}
