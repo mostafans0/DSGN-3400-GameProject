@@ -315,6 +315,7 @@ MonoBehaviour:
   artifactImageTransform: {fileID: 1724585964}
   artifactTitleText: {fileID: 89369068}
   artifactSfxClip: {fileID: 8300000, guid: 035e5ee26921dc6469758d05774748ca, type: 3}
+  gameplayHud: {fileID: 281811833}
   openClosetPause: 0.5
   fadeInDuration: 1.5
   holdDuration: 6

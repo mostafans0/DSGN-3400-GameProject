@@ -34,6 +34,7 @@ public class Level1PuzzleManager : MonoBehaviour
     public RectTransform artifactImageTransform;
     public TMPro.TextMeshProUGUI artifactTitleText;
     public AudioClip artifactSfxClip; // Optional chime / whisper SFX
+    public GameObject gameplayHud;
     public float openClosetPause = 0.5f;
     public float fadeInDuration = 1.0f;
     public float holdDuration = 2.5f;
@@ -108,6 +109,8 @@ public class Level1PuzzleManager : MonoBehaviour
     {
         // 1. Brief pause so the player sees the closet swing open
         yield return new WaitForSecondsRealtime(openClosetPause);
+        if (gameplayHud != null)
+            gameplayHud.SetActive(false);
 
         if (artifactOverlay != null)
             artifactOverlay.SetActive(true);
