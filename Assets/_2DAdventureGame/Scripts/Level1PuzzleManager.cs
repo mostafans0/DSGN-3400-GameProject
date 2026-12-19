@@ -28,6 +28,17 @@ public class Level1PuzzleManager : MonoBehaviour
     public AudioSource sfxSource;
     public AudioClip paperTurnClip;
 
+    [Header("Mind Artifact Cutscene")]
+    public GameObject artifactOverlay;
+    public CanvasGroup overlayCanvasGroup;
+    public RectTransform artifactImageTransform;
+    public TMPro.TextMeshProUGUI artifactTitleText;
+    public AudioClip artifactSfxClip; // Optional chime / whisper SFX
+    public float openClosetPause = 0.5f;
+    public float fadeInDuration = 1.0f;
+    public float holdDuration = 2.5f;
+    public float fadeOutDuration = 0.8f;
+
     void Awake()
     {
         if (instance == null) instance = this;
@@ -87,22 +98,105 @@ public class Level1PuzzleManager : MonoBehaviour
     {
         if (hasMindArtifact) return;
         hasMindArtifact = true;
-        StartCoroutine(WinLevelRoutine());
+
+        HideMessage();
+        HideClueImage();
+        StartCoroutine(ArtifactCutsceneRoutine());
     }
 
-    IEnumerator WinLevelRoutine()
+    System.Collections.IEnumerator ArtifactCutsceneRoutine()
     {
-        HideClueImage();
-        ShowMessage("Mind Artifact", "You unlocked the closet and claimed the Mind Artifact!");
+        // 1. Brief pause so the player sees the closet swing open
+        yield return new WaitForSecondsRealtime(openClosetPause);
 
-        if (UIHandler.instance != null)
-            UIHandler.instance.ShowWinMessage();
+        if (artifactOverlay != null)
+            artifactOverlay.SetActive(true);
 
-        Time.timeScale = 0f;
-        yield return new WaitForSecondsRealtime(3f);
+        if (overlayCanvasGroup != null)
+            overlayCanvasGroup.alpha = 0f;
+
+        if (artifactTitleText != null)
+        {
+            Color c = artifactTitleText.color;
+            c.a = 0f;
+            artifactTitleText.color = c;
+        }
+
+        if (sfxSource != null && artifactSfxClip != null)
+            sfxSource.PlayOneShot(artifactSfxClip);
+
+        Vector3 startScale = Vector3.one * 0.6f;
+        Vector3 endScale = Vector3.one;
+        if (artifactImageTransform != null)
+            artifactImageTransform.localScale = startScale;
+
+        // 2. Fade in dark overlay + scale up MindArtifact
+        float t = 0f;
+        while (t < fadeInDuration)
+        {
+            t += Time.unscaledDeltaTime;
+            float progress = Mathf.Clamp01(t / fadeInDuration);
+            float eased = 1f - Mathf.Pow(1f - progress, 3f); // smooth ease-out
+
+            if (overlayCanvasGroup != null)
+                overlayCanvasGroup.alpha = eased;
+
+            if (artifactImageTransform != null)
+                artifactImageTransform.localScale = Vector3.Lerp(startScale, endScale, eased);
+
+            if (artifactTitleText != null)
+            {
+                Color c = artifactTitleText.color;
+                c.a = eased;
+                artifactTitleText.color = c;
+            }
+
+            yield return null;
+        }
+
+        // 3. Hold with a slow breathing pulse
+        float holdTimer = 0f;
+        while (holdTimer < holdDuration)
+        {
+            holdTimer += Time.unscaledDeltaTime;
+            if (artifactImageTransform != null)
+            {
+                float pulse = 1f + Mathf.Sin(holdTimer * 3f) * 0.05f;
+                artifactImageTransform.localScale = Vector3.one * pulse;
+            }
+            yield return null;
+        }
+
+        // 4. Fade artifact & text out to solid black before loading Level 2
+        t = 0f;
+        UnityEngine.UI.Image artifactImg = artifactImageTransform != null
+            ? artifactImageTransform.GetComponent<UnityEngine.UI.Image>()
+            : null;
+
+        while (t < fadeOutDuration)
+        {
+            t += Time.unscaledDeltaTime;
+            float progress = Mathf.Clamp01(t / fadeOutDuration);
+            float alpha = 1f - progress;
+
+            if (artifactImg != null)
+            {
+                Color c = artifactImg.color;
+                c.a = alpha;
+                artifactImg.color = c;
+            }
+
+            if (artifactTitleText != null)
+            {
+                Color c = artifactTitleText.color;
+                c.a = alpha;
+                artifactTitleText.color = c;
+            }
+
+            yield return null;
+        }
+
         Time.timeScale = 1f;
-
-        if (!string.IsNullOrEmpty(nextScene))
-            SceneManager.LoadScene(nextScene);
+        UnityEngine.SceneManagement.SceneManager.LoadScene(nextScene);
     }
 }
