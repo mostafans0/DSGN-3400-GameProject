@@ -687,12 +687,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c095d3a59d11c0439d55d4b2fcaa4eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIHandler
-  fearLow: {fileID: 21300000, guid: 0ffe867d300224440b1097f757607d16, type: 3}
-  fearMedium: {fileID: 21300000, guid: 61b13de805ef64026b0ad387c6a4d8e4, type: 3}
-  fearHigh: {fileID: 21300000, guid: bb601167579f048a18e36e29c0545f16, type: 3}
-  batteryLow: {fileID: 21300000, guid: 632d324aaa68e4b96aba17fc26aa6cb8, type: 3}
-  batteryMedium: {fileID: 21300000, guid: f763c8b8563eb466fb86db15e6c5f6e6, type: 3}
-  batteryFull: {fileID: 21300000, guid: 69a183671a5974e129c8a3bbb9ad3600, type: 3}
+  batteryNormalColor: {r: 0.96862745, g: 0.7764706, b: 0.43137255, a: 1}
+  batteryLowColor: {r: 0.92156863, g: 0.36078432, b: 0.22745098, a: 1}
 --- !u!1 &299586126
 GameObject:
   m_ObjectHideFlags: 0
@@ -998,7 +994,7 @@ Transform:
   m_GameObject: {fileID: 468069271}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.275002, y: 14.7, z: -10}
+  m_LocalPosition: {x: 2.275002, y: 14.63, z: -10}
   m_LocalScale: {x: 1, y: 1, z: -10}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1218,7 +1214,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 8.846773, y: 14.7, z: -10}
+  m_LocalPosition: {x: 10.006177, y: 14.629999, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -29240,6 +29236,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: IntroPanel
       objectReference: {fileID: 0}
+    - target: {fileID: 4682823574283820965, guid: 14ccfe26b05764ab6ae40c4642ffd471,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6243118606488449165, guid: 14ccfe26b05764ab6ae40c4642ffd471,
         type: 3}
       propertyPath: m_text
@@ -29529,17 +29530,17 @@ PrefabInstance:
     - target: {fileID: 4918745262609182437, guid: 6ac391c5e8f945f448197ef812122eba,
         type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.05
+      value: 0.14
       objectReference: {fileID: 0}
     - target: {fileID: 4918745262609182437, guid: 6ac391c5e8f945f448197ef812122eba,
         type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.05
+      value: 0.14
       objectReference: {fileID: 0}
     - target: {fileID: 4918745262609182437, guid: 6ac391c5e8f945f448197ef812122eba,
         type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.05
+      value: 0.14
       objectReference: {fileID: 0}
     - target: {fileID: 4918745262609182437, guid: 6ac391c5e8f945f448197ef812122eba,
         type: 3}
@@ -29549,7 +29550,7 @@ PrefabInstance:
     - target: {fileID: 4918745262609182437, guid: 6ac391c5e8f945f448197ef812122eba,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 14.7
+      value: 14.63
       objectReference: {fileID: 0}
     - target: {fileID: 4918745262609182437, guid: 6ac391c5e8f945f448197ef812122eba,
         type: 3}
@@ -29596,6 +29597,22 @@ PrefabInstance:
       propertyPath: m_IsTrigger
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7018228288835844530, guid: 6ac391c5e8f945f448197ef812122eba,
+        type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 6.93
+      objectReference: {fileID: 0}
+    - target: {fileID: 7018228288835844530, guid: 6ac391c5e8f945f448197ef812122eba,
+        type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 9.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8439540201915338254, guid: 6ac391c5e8f945f448197ef812122eba,
+        type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -7061082435629827511, guid: a28e5a94fa007a746a70f8fdbe7ecd0b,
+        type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
