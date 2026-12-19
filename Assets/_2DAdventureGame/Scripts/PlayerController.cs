@@ -96,6 +96,5 @@ public class PlayerController : MonoBehaviour
     public void ChangeFear(int amount)
     {
         currentFear = Mathf.Clamp(currentFear + amount, 0, maxFear);
-        Debug.Log($"Fear: {currentFear} / {maxFear} ({(currentFear / (float)maxFear) * 100f}%)");
     }
 }

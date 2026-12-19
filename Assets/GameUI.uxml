@@ -10,7 +10,7 @@
     </ui:VisualElement>
     <ui:VisualElement name="FearContainer" style="flex-grow: 1;">
         <ui:VisualElement name="FearFrame" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/_2DAdventureGame/Assets/FearFrame.png?fileID=2800000&amp;guid=05de612a1d995fc469c89193dc86c435&amp;type=3#FearFrame&quot;); -unity-background-scale-mode: scale-to-fit; position: absolute; height: 202px; width: 409px;"/>
-        <ui:VisualElement name="FearFillTrack" style="flex-grow: 1; position: absolute; left: 143px; top: 85px; right: 801px; bottom: 343px;">
+        <ui:VisualElement name="FearFillTrack" style="flex-grow: 1; position: absolute; left: 143px; top: 85px; right: auto; bottom: auto; width: 173px; height: 49px;">
             <ui:VisualElement name="FearFill" style="flex-grow: 1; width: 0%; height: 30px; background-color: rgba(27, 17, 32, 0); position: absolute; top: 12px; left: 2px; overflow: hidden;">
                 <ui:VisualElement name="FearFillArt" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/_2DAdventureGame/Assets/FearFillArt.png?fileID=2800000&amp;guid=1c89a9aa118a2d74da3481953c0082cb&amp;type=3#FearFillArt&quot;); -unity-background-scale-mode: scale-to-fit; position: absolute; left: 4px; top: -5px; height: 36px; width: 173px;"/>
             </ui:VisualElement>
