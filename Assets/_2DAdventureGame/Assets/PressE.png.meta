@@ -1,0 +1,1386 @@
+fileFormatVersion: 2
+guid: ceac4e6fe439b764a9a38921589c003d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2922795159567820326
+    second: PressE_0
+  - first:
+      213: 8457614446841489599
+    second: PressE_1
+  - first:
+      213: 3459977030779123316
+    second: PressE_2
+  - first:
+      213: -7081611710045935780
+    second: PressE_3
+  - first:
+      213: 5292530254756580410
+    second: PressE_4
+  - first:
+      213: -3799060317165435570
+    second: PressE_5
+  - first:
+      213: -2480847113190633825
+    second: PressE_6
+  - first:
+      213: 3665517910208057276
+    second: PressE_7
+  - first:
+      213: 255740413345430351
+    second: PressE_8
+  - first:
+      213: -4451183945800058510
+    second: PressE_9
+  - first:
+      213: 7979445014291652147
+    second: PressE_10
+  - first:
+      213: 5496153667121029306
+    second: PressE_11
+  - first:
+      213: 7526858715492381913
+    second: PressE_12
+  - first:
+      213: -4692428753949906476
+    second: PressE_13
+  - first:
+      213: -5672149409308915137
+    second: PressE_14
+  - first:
+      213: -1090596074881547319
+    second: PressE_15
+  - first:
+      213: 2246013101610882918
+    second: PressE_16
+  - first:
+      213: 530641782659477436
+    second: PressE_17
+  - first:
+      213: -5458222737252639329
+    second: PressE_18
+  - first:
+      213: -7912442198161874245
+    second: PressE_19
+  - first:
+      213: -5974632410962655717
+    second: PressE_20
+  - first:
+      213: -6815938488654859921
+    second: PressE_21
+  - first:
+      213: 1428364320837576668
+    second: PressE_22
+  - first:
+      213: 2517039597831947217
+    second: PressE_23
+  - first:
+      213: 8509809477733820758
+    second: PressE_24
+  - first:
+      213: -3737477761925842331
+    second: PressE_25
+  - first:
+      213: 4959412482168873102
+    second: PressE_26
+  - first:
+      213: -5315215914377307877
+    second: PressE_27
+  - first:
+      213: -8352340739805621373
+    second: PressE_28
+  - first:
+      213: 1209183549546820347
+    second: PressE_29
+  - first:
+      213: -3699480308665819236
+    second: PressE_30
+  - first:
+      213: 4599303781158172909
+    second: PressE_31
+  - first:
+      213: -3539230972635404819
+    second: PressE_32
+  - first:
+      213: -4584293199661523666
+    second: PressE_33
+  - first:
+      213: 458380458609592937
+    second: PressE_34
+  - first:
+      213: -3399953585398265183
+    second: PressE_35
+  - first:
+      213: -7297083999741232058
+    second: PressE_36
+  - first:
+      213: 6397958882085150945
+    second: PressE_37
+  - first:
+      213: 3574927940537188429
+    second: PressE_38
+  - first:
+      213: 739427062022813032
+    second: PressE_39
+  - first:
+      213: 8188183488847134736
+    second: PressE_40
+  - first:
+      213: 2085368441222361826
+    second: PressE_41
+  - first:
+      213: -6114993053907560778
+    second: PressE_42
+  - first:
+      213: 5480442047961628055
+    second: PressE_43
+  - first:
+      213: -7937141986700100690
+    second: PressE_44
+  - first:
+      213: 2866910988013968464
+    second: PressE_45
+  - first:
+      213: -4221656331366857071
+    second: PressE_46
+  - first:
+      213: -7597949834069360187
+    second: PressE_47
+  - first:
+      213: -6112281178605412225
+    second: PressE_48
+  - first:
+      213: -7745994237780747115
+    second: PressE_49
+  - first:
+      213: 6057994864086216112
+    second: PressE_50
+  - first:
+      213: 346669075555925728
+    second: PressE_51
+  - first:
+      213: -9125447038074514299
+    second: PressE_52
+  - first:
+      213: -5091065719421690987
+    second: PressE_53
+  - first:
+      213: -1896279127597212091
+    second: PressE_54
+  - first:
+      213: -6045790391717923195
+    second: PressE_55
+  - first:
+      213: 4280661083828524825
+    second: PressE_56
+  - first:
+      213: 7205106120265263369
+    second: PressE_57
+  - first:
+      213: -7054833806069358435
+    second: PressE_58
+  - first:
+      213: 6564070212961791545
+    second: PressE_59
+  - first:
+      213: 7178854534893788289
+    second: PressE_60
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PressE_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 2048
+        height: 2048
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 626654546badf8820800000000000000
+      internalID: 2922795159567820326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_1
+      rect:
+        serializedVersion: 2
+        x: 1903
+        y: 2017
+        width: 17
+        height: 31
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb8e23f678b7f5570800000000000000
+      internalID: 8457614446841489599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_2
+      rect:
+        serializedVersion: 2
+        x: 1961
+        y: 2023
+        width: 22
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 476b99a17ce440030800000000000000
+      internalID: 3459977030779123316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_3
+      rect:
+        serializedVersion: 2
+        x: 1976
+        y: 1986
+        width: 6
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5727717baf09bd90800000000000000
+      internalID: -7081611710045935780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_4
+      rect:
+        serializedVersion: 2
+        x: 1956
+        y: 1441
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3c06c5c938d27940800000000000000
+      internalID: 5292530254756580410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_6
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 543
+        width: 1122
+        height: 885
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9e0834d1b2429dd0800000000000000
+      internalID: -2480847113190633825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_12
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 175
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d4f97b6f16c47860800000000000000
+      internalID: 7526858715492381913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_15
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 138
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c3004be5ac6dd0f0800000000000000
+      internalID: -1090596074881547319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_18
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 200
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9d9811e65f7044b0800000000000000
+      internalID: -5458222737252639329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_19
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 103
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb220c02ebb513290800000000000000
+      internalID: -7912442198161874245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_20
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 121
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1609092a77d51da0800000000000000
+      internalID: -5974632410962655717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_21
+      rect:
+        serializedVersion: 2
+        x: 806
+        y: 165
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6170d49e0ce861a0800000000000000
+      internalID: -6815938488654859921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_24
+      rect:
+        serializedVersion: 2
+        x: 894
+        y: 237
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 659a39212aae81670800000000000000
+      internalID: 8509809477733820758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_25
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 227
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56afc7c07cfc12cc0800000000000000
+      internalID: -3737477761925842331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_26
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 161
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e80605e506f53d440800000000000000
+      internalID: 4959412482168873102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_27
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 31
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b19990f794f8c36b0800000000000000
+      internalID: -5315215914377307877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_28
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 70
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 383dcd88956861c80800000000000000
+      internalID: -8352340739805621373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_29
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 0
+        width: 6
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf2fbf22802e7c010800000000000000
+      internalID: 1209183549546820347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_30
+      rect:
+        serializedVersion: 2
+        x: 972
+        y: 97
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9fdb6c824ec8acc0800000000000000
+      internalID: -3699480308665819236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_31
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 8
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de83b0abb6204df30800000000000000
+      internalID: 4599303781158172909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_32
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 84
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de5a10a9e2022eec0800000000000000
+      internalID: -3539230972635404819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_33
+      rect:
+        serializedVersion: 2
+        x: 1076
+        y: 172
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2d9fef9f915160c0800000000000000
+      internalID: -4584293199661523666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_34
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 150
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96ac767399e7c5600800000000000000
+      internalID: 458380458609592937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_36
+      rect:
+        serializedVersion: 2
+        x: 1460
+        y: 149
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64cbc3b83cc8bba90800000000000000
+      internalID: -7297083999741232058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_37
+      rect:
+        serializedVersion: 2
+        x: 1462
+        y: 153
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e0ad3694bd1ac850800000000000000
+      internalID: 6397958882085150945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_38
+      rect:
+        serializedVersion: 2
+        x: 1466
+        y: 148
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4086596502bc9130800000000000000
+      internalID: 3574927940537188429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_39
+      rect:
+        serializedVersion: 2
+        x: 1466
+        y: 21
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8653e29cef8f24a00800000000000000
+      internalID: 739427062022813032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_40
+      rect:
+        serializedVersion: 2
+        x: 1476
+        y: 139
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 010c370108542a170800000000000000
+      internalID: 8188183488847134736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_41
+      rect:
+        serializedVersion: 2
+        x: 1496
+        y: 108
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e27edc6c87b0fc10800000000000000
+      internalID: 2085368441222361826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_42
+      rect:
+        serializedVersion: 2
+        x: 1498
+        y: 97
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b6dbd1573e232ba0800000000000000
+      internalID: -6114993053907560778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_44
+      rect:
+        serializedVersion: 2
+        x: 1522
+        y: 48
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eabf6e67a6b99d190800000000000000
+      internalID: -7937141986700100690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_45
+      rect:
+        serializedVersion: 2
+        x: 1538
+        y: 27
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05c9c33aa5059c720800000000000000
+      internalID: 2866910988013968464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_46
+      rect:
+        serializedVersion: 2
+        x: 1562
+        y: 128
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19689151fe9a965c0800000000000000
+      internalID: -4221656331366857071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_47
+      rect:
+        serializedVersion: 2
+        x: 1594
+        y: 60
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c1ce0fa1e8ae8690800000000000000
+      internalID: -7597949834069360187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_48
+      rect:
+        serializedVersion: 2
+        x: 1618
+        y: 109
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f702bedf6a0dc2ba0800000000000000
+      internalID: -6112281178605412225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_49
+      rect:
+        serializedVersion: 2
+        x: 1666
+        y: 121
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59c1bd0e743b08490800000000000000
+      internalID: -7745994237780747115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_51
+      rect:
+        serializedVersion: 2
+        x: 1698
+        y: 165
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0eebf1fffad9fc400800000000000000
+      internalID: 346669075555925728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_52
+      rect:
+        serializedVersion: 2
+        x: 1820
+        y: 49
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5849dee7446eb5180800000000000000
+      internalID: -9125447038074514299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_53
+      rect:
+        serializedVersion: 2
+        x: 1840
+        y: 0
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59b93b9a3b6e859b0800000000000000
+      internalID: -5091065719421690987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_54
+      rect:
+        serializedVersion: 2
+        x: 1906
+        y: 49
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54e949c2e201fa5e0800000000000000
+      internalID: -1896279127597212091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_55
+      rect:
+        serializedVersion: 2
+        x: 1946
+        y: 191
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 586fe23bba9091ca0800000000000000
+      internalID: -6045790391717923195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_56
+      rect:
+        serializedVersion: 2
+        x: 1976
+        y: 62
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91710796396f76b30800000000000000
+      internalID: 4280661083828524825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_57
+      rect:
+        serializedVersion: 2
+        x: 1976
+        y: 52
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 909676397ddadf360800000000000000
+      internalID: 7205106120265263369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_58
+      rect:
+        serializedVersion: 2
+        x: 1976
+        y: 0
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d90a1df0802381e90800000000000000
+      internalID: -7054833806069358435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_59
+      rect:
+        serializedVersion: 2
+        x: 2010
+        y: 96
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93e6f4ca413481b50800000000000000
+      internalID: 6564070212961791545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressE_60
+      rect:
+        serializedVersion: 2
+        x: 2042
+        y: 128
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18cdb8e0a2a60a360800000000000000
+      internalID: 7178854534893788289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6e565a9ec980340459296311893e63f9
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PressE_0: 2922795159567820326
+      PressE_1: 8457614446841489599
+      PressE_10: 7979445014291652147
+      PressE_11: 5496153667121029306
+      PressE_12: 7526858715492381913
+      PressE_13: -4692428753949906476
+      PressE_14: -5672149409308915137
+      PressE_15: -1090596074881547319
+      PressE_16: 2246013101610882918
+      PressE_17: 530641782659477436
+      PressE_18: -5458222737252639329
+      PressE_19: -7912442198161874245
+      PressE_2: 3459977030779123316
+      PressE_20: -5974632410962655717
+      PressE_21: -6815938488654859921
+      PressE_22: 1428364320837576668
+      PressE_23: 2517039597831947217
+      PressE_24: 8509809477733820758
+      PressE_25: -3737477761925842331
+      PressE_26: 4959412482168873102
+      PressE_27: -5315215914377307877
+      PressE_28: -8352340739805621373
+      PressE_29: 1209183549546820347
+      PressE_3: -7081611710045935780
+      PressE_30: -3699480308665819236
+      PressE_31: 4599303781158172909
+      PressE_32: -3539230972635404819
+      PressE_33: -4584293199661523666
+      PressE_34: 458380458609592937
+      PressE_35: -3399953585398265183
+      PressE_36: -7297083999741232058
+      PressE_37: 6397958882085150945
+      PressE_38: 3574927940537188429
+      PressE_39: 739427062022813032
+      PressE_4: 5292530254756580410
+      PressE_40: 8188183488847134736
+      PressE_41: 2085368441222361826
+      PressE_42: -6114993053907560778
+      PressE_43: 5480442047961628055
+      PressE_44: -7937141986700100690
+      PressE_45: 2866910988013968464
+      PressE_46: -4221656331366857071
+      PressE_47: -7597949834069360187
+      PressE_48: -6112281178605412225
+      PressE_49: -7745994237780747115
+      PressE_5: -3799060317165435570
+      PressE_50: 6057994864086216112
+      PressE_51: 346669075555925728
+      PressE_52: -9125447038074514299
+      PressE_53: -5091065719421690987
+      PressE_54: -1896279127597212091
+      PressE_55: -6045790391717923195
+      PressE_56: 4280661083828524825
+      PressE_57: 7205106120265263369
+      PressE_58: -7054833806069358435
+      PressE_59: 6564070212961791545
+      PressE_6: -2480847113190633825
+      PressE_60: 7178854534893788289
+      PressE_7: 3665517910208057276
+      PressE_8: 255740413345430351
+      PressE_9: -4451183945800058510
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
