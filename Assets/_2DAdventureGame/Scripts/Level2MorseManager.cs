@@ -65,7 +65,6 @@ public class Level2MorseManager : MonoBehaviour
     private bool nearBook;
     private bool nearSoul;
     private int page;
-    private bool resumeSoulAfterBook;
     private int letterIndex;
     private string input = "";
     private string feedback = "";
@@ -127,13 +126,10 @@ public class Level2MorseManager : MonoBehaviour
             return;
         }
 
-        if (HasBook && (prevPage || nextPage))
+        // Only allow page turning when the book is already open at the table
+        if (mode == Mode.Book && (prevPage || nextPage))
         {
-            if (mode != Mode.Book)
-            {
-                OpenBook();
-            }
-            else if (prevPage)
+            if (prevPage)
                 page = Mathf.Max(0, page - 1);
             else
                 page = Mathf.Min(Pages.Length - 1, page + 1);
@@ -251,7 +247,7 @@ public class Level2MorseManager : MonoBehaviour
 
         if (hasSoulArtifact) return;
 
-        if (!nearBook && mode == Mode.Book && !resumeSoulAfterBook)
+        if (!nearBook && mode == Mode.Book)
         {
             HideBook();
             mode = Mode.Idle;
@@ -260,14 +256,6 @@ public class Level2MorseManager : MonoBehaviour
         if (!nearSoul && (mode == Mode.Soul || mode == Mode.Complete))
         {
             recording = false;
-            input = "";
-            mode = Mode.Idle;
-        }
-
-        if (!nearSoul && mode == Mode.Book && resumeSoulAfterBook)
-        {
-            HideBook();
-            resumeSoulAfterBook = false;
             input = "";
             mode = Mode.Idle;
         }
@@ -316,8 +304,8 @@ public class Level2MorseManager : MonoBehaviour
         }
 
         string controls = usingGamepad
-            ? "X/△: •/—  A/X: Check  Backspace: Del  LB/RB: Book  B/O: Close"
-            : "R: •/—  Enter: Check  Backspace: Del  O/P: Book";
+            ? "X/△: •/—  Confirm: A/X  Delete: Backspace  Close: B/O"
+            : "R: •/—  Confirm: Enter  Delete: Backspace";
 
         string status = string.IsNullOrEmpty(feedback) ? "" : feedback;
 
@@ -330,10 +318,8 @@ public class Level2MorseManager : MonoBehaviour
     void OpenBook()
     {
         HidePrompts();
-        resumeSoulAfterBook = mode == Mode.Soul && nearSoul && !IsSolved;
         mode = Mode.Book;
         recording = false;
-        // Keep the last page and unfinished Morse letter.
     }
 
     void ShowBook()
@@ -379,18 +365,8 @@ public class Level2MorseManager : MonoBehaviour
 
     void CloseView()
     {
-        bool resume = mode == Mode.Book && resumeSoulAfterBook && nearSoul && !IsSolved;
         HideBook();
-        resumeSoulAfterBook = false;
         recording = false;
-
-        if (resume)
-        {
-            mode = Mode.Soul;
-            ShowSoul();
-            return;
-        }
-
         mode = Mode.Idle;
         input = "";
         RefreshPrompt();
