@@ -32999,6 +32999,16 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4676202365731240971, guid: 14ccfe26b05764ab6ae40c4642ffd471,
+        type: 3}
+      propertyPath: m_text
+      value: 'Move : WASD / Left Stick
+
+        Flashlight : Left Click / Right Trigger
+        / Right Bumper
+
+        Aim flashlight : Mouse / Right Stick'
+      objectReference: {fileID: 0}
     - target: {fileID: 4682823574283820965, guid: 14ccfe26b05764ab6ae40c4642ffd471,
         type: 3}
       propertyPath: m_Name
@@ -33008,6 +33018,12 @@ PrefabInstance:
         type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6243118606488449165, guid: 14ccfe26b05764ab6ae40c4642ffd471,
+        type: 3}
+      propertyPath: m_text
+      value: 'Objective: Find the hidden code for the padlock on the closet containing
+        the Mind Artifact.'
       objectReference: {fileID: 0}
     - target: {fileID: 7539022170844576224, guid: 14ccfe26b05764ab6ae40c4642ffd471,
         type: 3}
