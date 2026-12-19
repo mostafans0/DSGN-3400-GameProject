@@ -24,6 +24,10 @@ public class Level1PuzzleManager : MonoBehaviour
     public Image clueNoteImage;
     public Sprite[] tableClueSprites; // Size = 3 (Table 1, Table 2, Table 3)
 
+    [Header("Audio")]
+    public AudioSource sfxSource;
+    public AudioClip paperTurnClip;
+
     void Awake()
     {
         if (instance == null) instance = this;
@@ -57,12 +61,21 @@ public class Level1PuzzleManager : MonoBehaviour
 
         clueNoteImage.sprite = tableClueSprites[tableIndex];
         clueNoteImage.gameObject.SetActive(true);
+        PlayPaperSound();
     }
 
     public void HideClueImage()
     {
-        if (clueNoteImage != null)
-            clueNoteImage.gameObject.SetActive(false);
+        if (clueNoteImage == null || !clueNoteImage.gameObject.activeSelf) return;
+
+        clueNoteImage.gameObject.SetActive(false);
+        PlayPaperSound();
+    }
+
+    void PlayPaperSound()
+    {
+        if (sfxSource != null && paperTurnClip != null)
+            sfxSource.PlayOneShot(paperTurnClip);
     }
 
     public bool CheckCode(string playerInput)
