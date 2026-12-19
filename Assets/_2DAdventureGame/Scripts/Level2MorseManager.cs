@@ -1,8 +1,9 @@
-using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.Events;
-using UnityEngine.UI;
+using System;
 using TMPro;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class Level2MorseManager : MonoBehaviour
 {
@@ -11,9 +12,18 @@ public class Level2MorseManager : MonoBehaviour
     public TextMeshProUGUI titleText;
     public TextMeshProUGUI bodyText;
 
+    [Header("World Prompts")]
+    public GameObject bookPrompt;
+    public GameObject soulPrompt;
+    public Sprite keyboardPromptSprite;
+    public Sprite gamepadPromptSprite;
+
+    private bool usingGamepad;
+
     [Header("Book UI")]
     public Image bookPageImage;
     public Sprite[] bookPageSprites = new Sprite[3];
+    public Sprite[] gamepadBookPageSprites = new Sprite[3];
 
     [Header("Morse settings")]
     [Min(0.05f)] public float dashThreshold = 0.35f;
@@ -22,17 +32,15 @@ public class Level2MorseManager : MonoBehaviour
     public bool HasBook { get; private set; }
     public bool IsSolved { get; private set; }
 
-    // Choose one word when Level 2 loads and keep it for the whole task.
-    private static readonly string[] Words = { "ZEN", "JOY", "LUV" };
-    private static readonly string[][] WordCodes =
-    {
-        new string[] { "--..", ".", "-." },
-        new string[] { ".---", "---", "-.--" },
-        new string[] { ".-..", "..-", "...-" }
-    };
+    private const string TargetPhrase = "ZEN JOY LUV";
+    private const string TargetLetters = "ZENJOYLUV";
 
-    private string targetWord;
-    private string[] targetCodes;
+    private static readonly string[] TargetCodes =
+    {
+        "--..", ".", "-.",       // Z, E, N
+        ".---", "---", "-.--",   // J, O, Y
+        ".-..", "..-", "...-"    // L, U, V
+    };
 
     private enum Mode { Idle, Book, Soul, Complete }
     private Mode mode;
@@ -54,47 +62,67 @@ public class Level2MorseManager : MonoBehaviour
         "S ...   T -   U ..-   V ...-\nW .--   X -..-   Y -.--   Z --.."
     };
 
-    void Awake()
-    {
-        int choice = Random.Range(0, Words.Length);
-        targetWord = Words[choice];
-        targetCodes = WordCodes[choice];
-    }
-
-       void Start()
+    void Start()
     {
         HideBook();
+        UpdatePromptSprites();
         RefreshPrompt();
     }
 
     void Update()
     {
         Keyboard keyboard = Keyboard.current;
-        if (keyboard == null) return;
+        Gamepad gamepad = Gamepad.current;
+        if (keyboard == null && gamepad == null) return;
 
-        if (keyboard.escapeKey.wasPressedThisFrame)
+        DetectInputDevice(keyboard, gamepad);
+
+        bool escPressed = (keyboard != null && keyboard.escapeKey.wasPressedThisFrame) ||
+                          (gamepad != null && gamepad.buttonEast.wasPressedThisFrame);
+
+        bool prevPage = (keyboard != null && keyboard.oKey.wasPressedThisFrame) ||
+                        (gamepad != null && gamepad.leftShoulder.wasPressedThisFrame);
+
+        bool nextPage = (keyboard != null && keyboard.pKey.wasPressedThisFrame) ||
+                        (gamepad != null && gamepad.rightShoulder.wasPressedThisFrame);
+
+        bool interactPressed = (keyboard != null && keyboard.eKey.wasPressedThisFrame) ||
+                               (gamepad != null && gamepad.buttonNorth.wasPressedThisFrame);
+
+        bool morseDown = (keyboard != null && keyboard.rKey.wasPressedThisFrame) ||
+                         (gamepad != null && gamepad.buttonWest.wasPressedThisFrame);
+
+        bool morseUp = (keyboard != null && keyboard.rKey.wasReleasedThisFrame) ||
+                       (gamepad != null && gamepad.buttonWest.wasReleasedThisFrame);
+
+        bool backspacePressed = (keyboard != null && keyboard.backspaceKey.wasPressedThisFrame) ||
+                                (gamepad != null && gamepad.selectButton.wasPressedThisFrame);
+
+        bool submitPressed = (keyboard != null && keyboard.enterKey.wasPressedThisFrame) ||
+                             (gamepad != null && gamepad.buttonSouth.wasPressedThisFrame);
+
+        if (escPressed)
         {
             CloseView();
             return;
         }
 
-        if (HasBook && (keyboard.oKey.wasPressedThisFrame ||
-                        keyboard.pKey.wasPressedThisFrame))
+        if (HasBook && (prevPage || nextPage))
         {
             if (mode != Mode.Book)
             {
                 OpenBook();
             }
-            else if (keyboard.oKey.wasPressedThisFrame)
+            else if (prevPage)
                 page = Mathf.Max(0, page - 1);
-                else
+            else
                 page = Mathf.Min(Pages.Length - 1, page + 1);
 
             ShowBook();
             return;
         }
 
-        if (keyboard.eKey.wasPressedThisFrame)
+        if (interactPressed)
         {
             if (mode == Mode.Book || mode == Mode.Soul || mode == Mode.Complete)
             {
@@ -103,9 +131,9 @@ public class Level2MorseManager : MonoBehaviour
             else if (nearSoul)
             {
                 if (IsSolved)
-                    Show("Wandering Soul", targetWord + ". Thank you!");
+                    Show("Wandering Soul", TargetPhrase + ". Thank you!");
                 else if (!HasBook)
-                    Show("Wandering Soul", "Find the Morse book and teach me how to speak to humans.");
+                    Show("Wandering Soul", "My voice is bound to silence. Only the tongue of dots and dashes may free it.\nSeek the forgotten book hidden in these halls, and teach me the phrase: \"" + TargetPhrase + "\".");
                 else
                 {
                     mode = Mode.Soul;
@@ -124,13 +152,13 @@ public class Level2MorseManager : MonoBehaviour
 
         if (mode != Mode.Soul || !nearSoul || IsSolved) return;
 
-        if (keyboard.rKey.wasPressedThisFrame)
+        if (morseDown)
         {
             pressedAt = Time.unscaledTime;
             recording = true;
         }
 
-        if (keyboard.rKey.wasReleasedThisFrame && recording)
+        if (morseUp && recording)
         {
             recording = false;
             if (input.Length < 4)
@@ -142,21 +170,70 @@ public class Level2MorseManager : MonoBehaviour
             ShowSoul();
         }
 
-        if (keyboard.backspaceKey.wasPressedThisFrame && input.Length > 0)
+        if (backspacePressed && input.Length > 0)
         {
             input = input.Substring(0, input.Length - 1);
             feedback = "";
             ShowSoul();
         }
 
-        if (keyboard.enterKey.wasPressedThisFrame && !recording)
+        if (submitPressed && !recording)
             SubmitLetter();
     }
 
-public void SetPlayerNear(MorseInteraction.ObjectType type, bool isNear)
+    void DetectInputDevice(Keyboard keyboard, Gamepad gamepad)
+    {
+        if (gamepad != null && (gamepad.leftStick.ReadValue().sqrMagnitude > 0.04f ||
+                                gamepad.buttonSouth.wasPressedThisFrame ||
+                                gamepad.buttonNorth.wasPressedThisFrame ||
+                                gamepad.buttonEast.wasPressedThisFrame ||
+                                gamepad.buttonWest.wasPressedThisFrame ||
+                                gamepad.leftShoulder.wasPressedThisFrame ||
+                                gamepad.rightShoulder.wasPressedThisFrame ||
+                                gamepad.selectButton.wasPressedThisFrame))
+        {
+            if (!usingGamepad)
+            {
+                usingGamepad = true;
+                UpdatePromptSprites();
+                if (mode == Mode.Soul) ShowSoul();
+                else if (mode == Mode.Book) ShowBook();
+            }
+        }
+        else if (keyboard != null && keyboard.anyKey.wasPressedThisFrame)
+        {
+            if (usingGamepad)
+            {
+                usingGamepad = false;
+                UpdatePromptSprites();
+                if (mode == Mode.Soul) ShowSoul();
+                else if (mode == Mode.Book) ShowBook();
+            }
+        }
+    }
+
+    void UpdatePromptSprites()
+    {
+        Sprite target = usingGamepad ? gamepadPromptSprite : keyboardPromptSprite;
+        if (target == null) return;
+
+        if (bookPrompt != null && bookPrompt.TryGetComponent(out SpriteRenderer bookSr))
+            bookSr.sprite = target;
+
+        if (soulPrompt != null && soulPrompt.TryGetComponent(out SpriteRenderer soulSr))
+            soulSr.sprite = target;
+    }
+
+    public void SetPlayerNear(MorseInteraction.ObjectType type, bool isNear)
     {
         if (type == MorseInteraction.ObjectType.Book) nearBook = isNear;
         else nearSoul = isNear;
+
+        if (!nearBook && mode == Mode.Book && !resumeSoulAfterBook)
+        {
+            HideBook();
+            mode = Mode.Idle;
+        }
 
         if (!nearSoul && (mode == Mode.Soul || mode == Mode.Complete))
         {
@@ -167,8 +244,10 @@ public void SetPlayerNear(MorseInteraction.ObjectType type, bool isNear)
 
         if (!nearSoul && mode == Mode.Book && resumeSoulAfterBook)
         {
+            HideBook();
             resumeSoulAfterBook = false;
             input = "";
+            mode = Mode.Idle;
         }
 
         if (mode == Mode.Idle) RefreshPrompt();
@@ -178,7 +257,7 @@ public void SetPlayerNear(MorseInteraction.ObjectType type, bool isNear)
     {
         if (input.Length == 0) return;
 
-        if (input != targetCodes[letterIndex])
+        if (input != TargetCodes[letterIndex])
         {
             input = "";
             feedback = "Blrr... grr? That did not sound right. Try again.";
@@ -186,14 +265,14 @@ public void SetPlayerNear(MorseInteraction.ObjectType type, bool isNear)
             return;
         }
 
-                letterIndex++;
+        letterIndex++;
         input = "";
 
-        if (letterIndex == targetWord.Length)
+        if (letterIndex == TargetLetters.Length)
         {
             IsSolved = true;
             mode = Mode.Complete;
-            Show("Wandering Soul", targetWord + "! I can finally speak. Thank you!\nMorse task complete.");
+            Show("Wandering Soul", TargetPhrase + "... My voice returns to the light.\nI can finally speak.\nAccept this Soul Artifact as my thanks.");
             onMorseCompleted.Invoke();
         }
         else
@@ -203,34 +282,51 @@ public void SetPlayerNear(MorseInteraction.ObjectType type, bool isNear)
         }
     }
 
-       void ShowSoul()
+    void ShowSoul()
     {
         string progress = "";
-        for (int i = 0; i < targetWord.Length; i++)
-            progress += (i < letterIndex ? targetWord[i].ToString() : "_") + " ";
+        for (int i = 0; i < TargetLetters.Length; i++)
+        {
+            progress += (i < letterIndex ? TargetLetters[i].ToString() : "_") + " ";
+            if (i == 2 || i == 5)
+                progress += "  ";
+        }
+
+        string controls = usingGamepad
+            ? "X/△: •/—  A/X: Check  Backspace: Del  LB/RB: Book  B/O: Close"
+            : "R: •/—  Enter: Check  Backspace: Del  O/P: Book";
+
+        string status = string.IsNullOrEmpty(feedback) ? "" : feedback;
 
         Show("Wandering Soul",
-            "Teach me: " + targetWord + "\n" + progress + "\nLetter " + (letterIndex + 1) + " of " + targetWord.Length +
-            "\nInput: " + (input.Length == 0 ? "_" : input) +
-            "\nR: tap/hold   Enter: check   Backspace: delete   O/P: book\n" + feedback);
+            progress + "   (" + TargetPhrase + ")" + " " +
+            "Letter " + (letterIndex + 1) + "/" + TargetLetters.Length + " (" + TargetLetters[letterIndex] + ")   \n\nInput: " + (input.Length == 0 ? "_" : input) + "\n\n" + status +
+            "\n" + controls);
     }
 
     void OpenBook()
     {
+        HidePrompts();
         resumeSoulAfterBook = mode == Mode.Soul && nearSoul && !IsSolved;
         mode = Mode.Book;
         recording = false;
         // Keep the last page and unfinished Morse letter.
     }
 
-      void ShowBook()
+    void ShowBook()
     {
-        if (bookPageImage != null && bookPageSprites != null &&
-            page < bookPageSprites.Length && bookPageSprites[page] != null)
+        Sprite[] activeSprites = (usingGamepad && gamepadBookPageSprites != null &&
+                                  page < gamepadBookPageSprites.Length && gamepadBookPageSprites[page] != null)
+            ? gamepadBookPageSprites
+            : bookPageSprites;
+
+        if (bookPageImage != null && activeSprites != null &&
+            page < activeSprites.Length && activeSprites[page] != null)
         {
+            HidePrompts();
             if (textBoxPanel != null) textBoxPanel.SetActive(false);
 
-            bookPageImage.sprite = bookPageSprites[page];
+            bookPageImage.sprite = activeSprites[page];
             bookPageImage.preserveAspect = true;
             bookPageImage.gameObject.SetActive(true);
         }
@@ -240,7 +336,9 @@ public void SetPlayerNear(MorseInteraction.ObjectType type, bool isNear)
             HideBook();
             Show("Morse Book", Pages[page] +
                 "\nPage " + (page + 1) + "/" + Pages.Length +
-                "\n[O] Previous   [P] Next   [E/Esc] Close");
+                (usingGamepad
+                    ? "\n[LB] Previous   [RB] Next   [B] Close"
+                    : "\n[O] Previous   [P] Next   [E/Esc] Close"));
         }
     }
 
@@ -250,7 +348,13 @@ public void SetPlayerNear(MorseInteraction.ObjectType type, bool isNear)
             bookPageImage.gameObject.SetActive(false);
     }
 
-  void CloseView()
+    void HidePrompts()
+    {
+        if (bookPrompt != null) bookPrompt.SetActive(false);
+        if (soulPrompt != null) soulPrompt.SetActive(false);
+    }
+
+    void CloseView()
     {
         bool resume = mode == Mode.Book && resumeSoulAfterBook && nearSoul && !IsSolved;
         HideBook();
@@ -271,16 +375,19 @@ public void SetPlayerNear(MorseInteraction.ObjectType type, bool isNear)
 
     void RefreshPrompt()
     {
-        if (nearSoul)
-            Show("Wandering Soul", IsSolved ? targetWord + ". Thank you!" : "Press [E] to talk to the soul.");
-        else if (nearBook)
-            Show("Morse Book", HasBook ? "Press [E] to read the book." : "Press [E] to pick up and read the book.");
-        else if (textBoxPanel != null)
+        if (textBoxPanel != null)
             textBoxPanel.SetActive(false);
+
+        if (bookPrompt != null)
+            bookPrompt.SetActive(nearBook && mode == Mode.Idle);
+
+        if (soulPrompt != null)
+            soulPrompt.SetActive(nearSoul && mode == Mode.Idle);
     }
 
-   void Show(string title, string message)
+    void Show(string title, string message)
     {
+        HidePrompts();
         if (textBoxPanel != null) textBoxPanel.SetActive(true);
         if (titleText != null) titleText.text = title;
         if (bodyText != null) bodyText.text = message;
