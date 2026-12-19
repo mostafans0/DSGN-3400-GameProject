@@ -1,8 +1,10 @@
 using System;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class Level2MorseManager : MonoBehaviour
@@ -28,6 +30,22 @@ public class Level2MorseManager : MonoBehaviour
     [Header("Morse settings")]
     [Min(0.05f)] public float dashThreshold = 0.35f;
     public UnityEvent onMorseCompleted = new UnityEvent();
+
+    [Header("Level Win & Soul Artifact Cutscene")]
+    public string nextScene = "Level 3";
+    public bool hasSoulArtifact = false;
+    public GameObject artifactOverlay;
+    public CanvasGroup overlayCanvasGroup;
+    public RectTransform artifactImageTransform;
+    public TextMeshProUGUI artifactTitleText;
+    public RectTransform artifactGlowTransform;
+    public AudioSource sfxSource;
+    public AudioClip artifactSfxClip; // Optional chime / whisper SFX
+    public GameObject gameplayHud;    // Drag your UIDocument here to hide the HUD
+    public float completionPause = 2.0f;
+    public float fadeInDuration = 1.0f;
+    public float holdDuration = 2.5f;
+    public float fadeOutDuration = 0.8f;
 
     public bool HasBook { get; private set; }
     public bool IsSolved { get; private set; }
@@ -71,6 +89,8 @@ public class Level2MorseManager : MonoBehaviour
 
     void Update()
     {
+        if (hasSoulArtifact) return;
+
         Keyboard keyboard = Keyboard.current;
         Gamepad gamepad = Gamepad.current;
         if (keyboard == null && gamepad == null) return;
@@ -229,6 +249,8 @@ public class Level2MorseManager : MonoBehaviour
         if (type == MorseInteraction.ObjectType.Book) nearBook = isNear;
         else nearSoul = isNear;
 
+        if (hasSoulArtifact) return;
+
         if (!nearBook && mode == Mode.Book && !resumeSoulAfterBook)
         {
             HideBook();
@@ -274,6 +296,7 @@ public class Level2MorseManager : MonoBehaviour
             mode = Mode.Complete;
             Show("Wandering Soul", TargetPhrase + "... My voice returns to the light.\nI can finally speak.\nAccept this Soul Artifact as my thanks.");
             onMorseCompleted.Invoke();
+            CollectSoulArtifact();
         }
         else
         {
@@ -391,5 +414,142 @@ public class Level2MorseManager : MonoBehaviour
         if (textBoxPanel != null) textBoxPanel.SetActive(true);
         if (titleText != null) titleText.text = title;
         if (bodyText != null) bodyText.text = message;
+    }
+
+    public void CollectSoulArtifact()
+    {
+        if (hasSoulArtifact) return;
+        hasSoulArtifact = true;
+
+        HideBook();
+        HidePrompts();
+        StartCoroutine(ArtifactCutsceneRoutine());
+    }
+
+    IEnumerator ArtifactCutsceneRoutine()
+    {
+        // 1. Brief pause so the player can read the soul's thank-you line
+        yield return new WaitForSecondsRealtime(completionPause);
+
+        if (textBoxPanel != null)
+            textBoxPanel.SetActive(false);
+
+        if (gameplayHud != null)
+            gameplayHud.SetActive(false);
+
+        if (artifactOverlay != null)
+            artifactOverlay.SetActive(true);
+
+        if (overlayCanvasGroup != null)
+            overlayCanvasGroup.alpha = 0f;
+
+        if (artifactTitleText != null)
+        {
+            Color c = artifactTitleText.color;
+            c.a = 0f;
+            artifactTitleText.color = c;
+        }
+
+        if (sfxSource != null && artifactSfxClip != null)
+            sfxSource.PlayOneShot(artifactSfxClip);
+
+        // Preserve whatever Scale you set in the Inspector
+        Vector3 artifactBaseScale = artifactImageTransform != null ? artifactImageTransform.localScale : Vector3.one;
+        Vector3 glowBaseScale = artifactGlowTransform != null ? artifactGlowTransform.localScale : Vector3.one;
+
+        Vector3 artifactStartScale = artifactBaseScale * 0.6f;
+        Vector3 glowStartScale = glowBaseScale * 0.6f;
+
+        if (artifactImageTransform != null)
+            artifactImageTransform.localScale = artifactStartScale;
+
+        if (artifactGlowTransform != null)
+            artifactGlowTransform.localScale = glowStartScale;
+
+        // 2. Fade in dark overlay + scale up Soul Artifact & Glow
+        float t = 0f;
+        while (t < fadeInDuration)
+        {
+            t += Time.unscaledDeltaTime;
+            float progress = Mathf.Clamp01(t / fadeInDuration);
+            float eased = 1f - Mathf.Pow(1f - progress, 3f);
+
+            if (overlayCanvasGroup != null)
+                overlayCanvasGroup.alpha = eased;
+
+            if (artifactImageTransform != null)
+                artifactImageTransform.localScale = Vector3.Lerp(artifactStartScale, artifactBaseScale, eased);
+
+            if (artifactGlowTransform != null)
+                artifactGlowTransform.localScale = Vector3.Lerp(glowStartScale, glowBaseScale, eased);
+
+            if (artifactTitleText != null)
+            {
+                Color c = artifactTitleText.color;
+                c.a = eased;
+                artifactTitleText.color = c;
+            }
+
+            yield return null;
+        }
+
+        // 3. Hold with a slow breathing pulse around your base scales
+        float holdTimer = 0f;
+        while (holdTimer < holdDuration)
+        {
+            holdTimer += Time.unscaledDeltaTime;
+            float wave = Mathf.Sin(holdTimer * 3f);
+
+            if (artifactImageTransform != null)
+                artifactImageTransform.localScale = artifactBaseScale * (1f + wave * 0.05f);
+
+            if (artifactGlowTransform != null)
+                artifactGlowTransform.localScale = glowBaseScale * (1f + wave * 0.12f);
+
+            yield return null;
+        }
+
+        // 4. Fade artifact, glow & text out to solid black before loading Level 3
+        t = 0f;
+        Image artifactImg = artifactImageTransform != null
+            ? artifactImageTransform.GetComponent<Image>()
+            : null;
+
+        Image glowImg = artifactGlowTransform != null
+            ? artifactGlowTransform.GetComponent<Image>()
+            : null;
+
+        while (t < fadeOutDuration)
+        {
+            t += Time.unscaledDeltaTime;
+            float progress = Mathf.Clamp01(t / fadeOutDuration);
+            float alpha = 1f - progress;
+
+            if (artifactImg != null)
+            {
+                Color c = artifactImg.color;
+                c.a = alpha;
+                artifactImg.color = c;
+            }
+
+            if (glowImg != null)
+            {
+                Color c = glowImg.color;
+                c.a = alpha;
+                glowImg.color = c;
+            }
+
+            if (artifactTitleText != null)
+            {
+                Color c = artifactTitleText.color;
+                c.a = alpha;
+                artifactTitleText.color = c;
+            }
+
+            yield return null;
+        }
+
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(nextScene);
     }
 }
