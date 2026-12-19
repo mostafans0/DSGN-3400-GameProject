@@ -10,13 +10,13 @@ public class UIHandler : MonoBehaviour
     public Sprite fearMedium;
     public Sprite fearHigh;
 
-    public Sprite batteryLow;
-    public Sprite batteryMedium;
-    public Sprite batteryFull;
+    [Header("Battery Colors")]
+    public Color batteryNormalColor = new Color32(247, 198, 110, 255); // #F7C66E
+    public Color batteryLowColor = new Color32(235, 92, 58, 255);      // Red-orange warning
 
     private Label m_WinText;
     private VisualElement m_Fearbar;
-    private VisualElement m_Batterybar;
+    private VisualElement m_BatteryFill;
     private VisualElement m_Cellbar;
     private Label m_Level3Text;
 
@@ -35,8 +35,8 @@ public class UIHandler : MonoBehaviour
         m_Fearbar = uiDocument.rootVisualElement
             .Q<VisualElement>("FearBarBackground");
 
-        m_Batterybar = uiDocument.rootVisualElement
-            .Q<VisualElement>("BatteryBarBackground");
+        m_BatteryFill = uiDocument.rootVisualElement
+            .Q<VisualElement>("BatteryFill");
 
         m_Cellbar = uiDocument.rootVisualElement
             .Q<VisualElement>("BatteryCellBar");
@@ -45,14 +45,14 @@ public class UIHandler : MonoBehaviour
             .Q<Label>("Level3Text");
 
         SetFearValue(0f);
-        SetBatteryValue(1f);
+        SetBatteryValue(m_BatteryValue);
         SetCellValue(m_CellValue);
 
         if (m_Level3Text != null)
             m_Level3Text.style.display = DisplayStyle.None;
 
         m_WinText = uiDocument.rootVisualElement
-        .Q<Label>("WinText");
+            .Q<Label>("WinText");
 
         if (m_WinText != null)
             m_WinText.style.display = DisplayStyle.None;
@@ -69,11 +69,9 @@ public class UIHandler : MonoBehaviour
         if (percentage < 1f / 3f)
             m_Fearbar.style.backgroundImage =
                 new StyleBackground(fearLow);
-
         else if (percentage < 2f / 3f)
             m_Fearbar.style.backgroundImage =
                 new StyleBackground(fearMedium);
-
         else
             m_Fearbar.style.backgroundImage =
                 new StyleBackground(fearHigh);
@@ -81,19 +79,16 @@ public class UIHandler : MonoBehaviour
 
     public void SetBatteryValue(float percentage)
     {
-        if (m_Batterybar == null) return;
+        m_BatteryValue = Mathf.Clamp01(percentage);
 
-        if (percentage < 1f / 3f)
-            m_Batterybar.style.backgroundImage =
-                new StyleBackground(batteryLow);
+        if (m_BatteryFill == null) return;
 
-        else if (percentage < 2f / 3f)
-            m_Batterybar.style.backgroundImage =
-                new StyleBackground(batteryMedium);
+        m_BatteryFill.style.width = Length.Percent(100f * m_BatteryValue);
 
-        else
-            m_Batterybar.style.backgroundImage =
-                new StyleBackground(batteryFull);
+        // Switch to warning color when below 25%
+        m_BatteryFill.style.backgroundColor = m_BatteryValue <= 0.25f
+            ? batteryLowColor
+            : batteryNormalColor;
     }
 
     // Update collected battery cells
