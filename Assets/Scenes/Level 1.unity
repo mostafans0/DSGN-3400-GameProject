@@ -31551,6 +31551,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f253f08acf39d649ba579ab00626b59, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LockedCloset
+  closetRenderer: {fileID: 1671752726}
+  openClosetSprite: {fileID: 8561782760816145759, guid: 3d6eb1b02b502d84ba43bcf0d7510649,
+    type: 3}
   keypadPanel: {fileID: 1543011416}
   codeInputField: {fileID: 1392231498}
   feedbackText: {fileID: 468246064}

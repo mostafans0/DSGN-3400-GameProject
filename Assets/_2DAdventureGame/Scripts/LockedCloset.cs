@@ -5,6 +5,10 @@ using TMPro;
 
 public class LockedCloset : MonoBehaviour
 {
+    [Header("Closet Sprite")]
+    public SpriteRenderer closetRenderer;
+    public Sprite openClosetSprite;
+
     [Header("Keypad UI")]
     public GameObject keypadPanel;
     public TMP_InputField codeInputField;
@@ -115,6 +119,8 @@ public class LockedCloset : MonoBehaviour
         if (Level1PuzzleManager.instance.CheckCode(codeInputField.text.Trim()))
         {
             isUnlocked = true;
+            if (closetRenderer != null && openClosetSprite != null)
+                closetRenderer.sprite = openClosetSprite;
             if (promptRenderer != null) promptRenderer.enabled = false;
             keypadPanel.SetActive(false);
             Level1PuzzleManager.instance.CollectMindArtifact();
