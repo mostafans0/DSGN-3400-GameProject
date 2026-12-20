@@ -27,6 +27,9 @@ public class Level2MorseManager : MonoBehaviour
     public Image bookPageImage;
     public Sprite[] bookPageSprites = new Sprite[3];
     public Sprite[] gamepadBookPageSprites = new Sprite[3];
+    [Header("Book Sound")]
+    public AudioSource bookAudioSource;
+    public AudioClip pageFlipSound;
 
     [Header("Morse settings")]
     [Min(0.05f)] public float dashThreshold = 0.35f;
@@ -127,13 +130,23 @@ public class Level2MorseManager : MonoBehaviour
             return;
         }
 
-        // Only allow page turning when the book is already open at the table
+        // Only allow page turning when the book is open
         if (mode == Mode.Book && (prevPage || nextPage))
         {
+            int previousPage = page;
+
             if (prevPage)
                 page = Mathf.Max(0, page - 1);
             else
                 page = Mathf.Min(Pages.Length - 1, page + 1);
+
+            // Play sound when the page changes
+            if (page != previousPage &&
+                bookAudioSource != null &&
+                pageFlipSound != null)
+            {
+                bookAudioSource.PlayOneShot(pageFlipSound);
+            }
 
             ShowBook();
             return;

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using UnityEngine.SceneManagement;
 
 [DefaultExecutionOrder(-100)]
 public class UIHandler : MonoBehaviour
@@ -9,6 +10,10 @@ public class UIHandler : MonoBehaviour
     [Header("Battery Colors")]
     public Color batteryNormalColor = new Color32(247, 198, 110, 255); // #F7C66E
     public Color batteryLowColor = new Color32(235, 92, 58, 255);      // Red-orange warning
+
+    [Header("Victory Screen")]
+    public Texture2D victoryBackground;
+    public string mainMenuScene = "MainMenu";
 
     private Label m_WinText;
     private VisualElement m_FearFill;
@@ -105,72 +110,82 @@ public class UIHandler : MonoBehaviour
     }
 
     public void ShowGameComplete()
+{
+    UIDocument document = GetComponent<UIDocument>();
+    VisualElement root = document.rootVisualElement;
+
+    if (root.Q("VictoryScreen") != null)
+        return;
+
+    // Fullscreen background
+    VisualElement panel = new VisualElement();
+    panel.name = "VictoryScreen";
+
+    panel.style.position = Position.Absolute;
+    panel.style.top = 0;
+    panel.style.bottom = 0;
+    panel.style.left = 0;
+    panel.style.right = 0;
+
+    panel.style.backgroundColor = Color.black;
+    panel.style.backgroundImage =
+        new StyleBackground(victoryBackground);
+
+    panel.style.backgroundSize =
+        new BackgroundSize(BackgroundSizeType.Cover);
+
+    // Victory title
+    Label title = new Label("YOU'VE RETURNED TO LIFE");
+
+    title.style.position = Position.Absolute;
+    title.style.top = Length.Percent(4);
+    title.style.left = 0;
+    title.style.right = 0;
+    title.style.fontSize = 64;
+    title.style.color = batteryNormalColor;
+    title.style.unityTextAlign = TextAnchor.MiddleCenter;
+    title.style.unityFontStyleAndWeight = FontStyle.Bold;
+
+    // Ending message
+    Label subtitle = new Label(
+        "The Mind remembers. The Soul speaks. The Body breathes.");
+
+    subtitle.style.position = Position.Absolute;
+    subtitle.style.top = Length.Percent(13);
+    subtitle.style.left = 0;
+    subtitle.style.right = 0;
+    subtitle.style.fontSize = 28;
+    subtitle.style.color = Color.white;
+    subtitle.style.unityTextAlign = TextAnchor.MiddleCenter;
+
+    // Main Menu button
+    Button menuButton = new Button(() =>
     {
-        UIDocument uiDocument = GetComponent<UIDocument>();
-        VisualElement root = uiDocument.rootVisualElement;
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(mainMenuScene);
+    });
 
-        // Hide previous completion messages & HUD containers
-        if (m_WinText != null)
-            m_WinText.style.display = DisplayStyle.None;
+    menuButton.text = "MAIN MENU";
+    menuButton.style.position = Position.Absolute;
+    menuButton.style.bottom = Length.Percent(5);
+    menuButton.style.left = Length.Percent(40);
+    menuButton.style.width = Length.Percent(20);
+    menuButton.style.height = Length.Percent(8);
 
-        if (m_Level3Text != null)
-            m_Level3Text.style.display = DisplayStyle.None;
+    menuButton.style.fontSize = 32;
+    menuButton.style.backgroundColor = batteryNormalColor;
+    menuButton.style.color = new Color(0.09f, 0.08f, 0.13f);
+    menuButton.style.unityFontStyleAndWeight = FontStyle.Bold;
 
-        VisualElement batteryContainer = root.Q<VisualElement>("BatteryContainer");
-        if (batteryContainer != null)
-            batteryContainer.style.display = DisplayStyle.None;
+    menuButton.style.borderTopLeftRadius = 12;
+    menuButton.style.borderTopRightRadius = 12;
+    menuButton.style.borderBottomLeftRadius = 12;
+    menuButton.style.borderBottomRightRadius = 12;
 
-        VisualElement fearContainer = root.Q<VisualElement>("FearContainer");
-        if (fearContainer != null)
-            fearContainer.style.display = DisplayStyle.None;
+    panel.Add(title);
+    panel.Add(subtitle);
+    panel.Add(menuButton);
 
-        // Full-screen black wrapper to center the victory panel
-        VisualElement overlay = new VisualElement();
-        overlay.style.position = Position.Absolute;
-        overlay.style.left = 0;
-        overlay.style.right = 0;
-        overlay.style.top = 0;
-        overlay.style.bottom = 0;
-        overlay.style.backgroundColor = Color.black;
-        overlay.style.alignItems = Align.Center;
-        overlay.style.justifyContent = Justify.Center;
-
-        // Create victory panel
-        VisualElement panel = new VisualElement();
-        panel.style.width = Length.Percent(80);
-        panel.style.height = 220;
-
-        panel.style.backgroundColor =
-            new Color(23f / 255f, 20f / 255f, 32f / 255f, 1f);
-
-        panel.style.borderTopLeftRadius = 20;
-        panel.style.borderTopRightRadius = 20;
-        panel.style.borderBottomLeftRadius = 20;
-        panel.style.borderBottomRightRadius = 20;
-
-        panel.style.alignItems = Align.Center;
-        panel.style.justifyContent = Justify.Center;
-
-        Label title = new Label("YOU'VE RETURNED TO LIFE");
-        title.style.fontSize = 40;
-        title.style.color = batteryNormalColor;
-        title.style.unityFontStyleAndWeight = FontStyle.Bold;
-
-        Label subtitle = new Label("The Mind remembers. The Soul speaks. The Body breathes.");
-        subtitle.style.fontSize = 26;
-        subtitle.style.color = Color.white;
-        subtitle.style.marginTop = 15;
-
-        Label message = new Label("Game Complete");
-        message.style.fontSize = 20;
-        message.style.color = Color.gray;
-        message.style.marginTop = 10;
-
-        panel.Add(title);
-        panel.Add(subtitle);
-        panel.Add(message);
-
-        overlay.Add(panel);
-        root.Add(overlay);
-    }
+    root.Add(panel);
+}
 }
