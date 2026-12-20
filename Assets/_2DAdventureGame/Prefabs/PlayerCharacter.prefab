@@ -209,6 +209,7 @@ MonoBehaviour:
     m_Flags: 0
     m_Priority: 0
   maxFear: 10
+  fearSmoothSpeed: 1
   bodySprite: {fileID: 0}
   hiddenAlpha: 0.45
 --- !u!50 &288557547516180517
@@ -318,8 +319,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFootsteps
   heartbeatClip: {fileID: 8300000, guid: aa4bf098d80b3db4ca131f374d777d41, type: 3}
   maxVolume: 0.4
-  fadeInTime: 0
-  fadeOutTime: 0
+  fadeInTime: 1
+  fadeOutTime: 0.5
 --- !u!1 &9082023197791658350
 GameObject:
   m_ObjectHideFlags: 0
@@ -423,6 +424,7 @@ MonoBehaviour:
     m_Bits: 128
   battery: 4
   maxBattery: 4
+  stickDeadzone: 0.2
   collectedCells: 0
   requiredCells: 3
   nextScene: 

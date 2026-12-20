@@ -9,6 +9,7 @@ using UnityEngine.UI;
 
 public class Level2MorseManager : MonoBehaviour
 {
+    public AudioSource backgroundMusic;
     [Header("Dialogue UI")]
     public GameObject textBoxPanel;
     public TextMeshProUGUI titleText;
@@ -442,7 +443,9 @@ public class Level2MorseManager : MonoBehaviour
         if (artifactGlowTransform != null)
             artifactGlowTransform.localScale = glowStartScale;
 
-        // 2. Fade in dark overlay + scale up Soul Artifact & Glow
+        float musicStartVolume = backgroundMusic != null ? backgroundMusic.volume : 0f;
+
+        // 2. Fade in dark overlay + scale up Soul Artifact & Glow + fade out background music
         float t = 0f;
         while (t < fadeInDuration)
         {
@@ -466,7 +469,17 @@ public class Level2MorseManager : MonoBehaviour
                 artifactTitleText.color = c;
             }
 
+            if (backgroundMusic != null)
+                backgroundMusic.volume = Mathf.Lerp(musicStartVolume, 0f, progress);
+
             yield return null;
+        }
+
+        // Pause cleanly once volume hits 0
+        if (backgroundMusic != null)
+        {
+            backgroundMusic.volume = 0f;
+            backgroundMusic.Pause();
         }
 
         // 3. Hold with a slow breathing pulse around your base scales

@@ -33056,26 +33056,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerCharacter
       objectReference: {fileID: 0}
-    - target: {fileID: 1595190108015604260, guid: 6ac391c5e8f945f448197ef812122eba,
-        type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1595190108015604260, guid: 6ac391c5e8f945f448197ef812122eba,
-        type: 3}
-      propertyPath: maxVolume
-      value: 0.3
-      objectReference: {fileID: 0}
-    - target: {fileID: 1595190108015604260, guid: 6ac391c5e8f945f448197ef812122eba,
-        type: 3}
-      propertyPath: fadeInTime
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1595190108015604260, guid: 6ac391c5e8f945f448197ef812122eba,
-        type: 3}
-      propertyPath: fadeOutTime
-      value: 0.5
-      objectReference: {fileID: 0}
     - target: {fileID: 1613142625458850288, guid: 6ac391c5e8f945f448197ef812122eba,
         type: 3}
       propertyPath: battery
