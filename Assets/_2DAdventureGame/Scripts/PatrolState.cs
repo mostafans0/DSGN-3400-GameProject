@@ -11,8 +11,13 @@ public class PatrolState : EnemyState
 
     public override void Enter()
     {
-        timer = enemy.changeTime;                   // Restart the turn-around timer
-        enemy.Facing = PatrolDirection();           // Look where we are walking
+        // Only reset the timer when starting a fresh patrol (not when unfreezing)
+        if (enemy.LastState != enemy.Frozen)
+        {
+            timer = enemy.changeTime;
+        }
+
+        enemy.Facing = PatrolDirection();
         enemy.SetColor(enemy.patrolColor);
     }
 
