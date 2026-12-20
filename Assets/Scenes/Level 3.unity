@@ -1223,7 +1223,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 711daa4bad380574792709a47f409196, type: 3}
   rockPlacedVolumes:
   - 0.1
-  - 0.4
+  - 0.1
   - 0.45
   artifactSfxClip: {fileID: 8300000, guid: 035e5ee26921dc6469758d05774748ca, type: 3}
   gameplayHud: {fileID: 281811833}
