@@ -25,6 +25,7 @@ public class UIHandler : MonoBehaviour
     private float m_FearValue = 0f;
     private float m_BatteryValue = 1f;
     private float m_CellValue = 0f;
+    private bool m_VictoryOpen = false;
 
     private void Awake()
     {
@@ -52,6 +53,26 @@ public class UIHandler : MonoBehaviour
 
         if (m_WinText != null)
             m_WinText.style.display = DisplayStyle.None;
+    }
+
+    void Update()
+    {
+        if (!m_VictoryOpen) return;
+
+        // Fallback so controller A / Cross or Enter / Space always triggers Main Menu
+        if (Input.GetButtonDown("Submit") ||
+            (UnityEngine.InputSystem.Gamepad.current != null &&
+             UnityEngine.InputSystem.Gamepad.current.buttonSouth.wasPressedThisFrame))
+        {
+            LoadMainMenu();
+        }
+    }
+
+    void LoadMainMenu()
+    {
+        m_VictoryOpen = false;
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(mainMenuScene);
     }
 
     public void ShowWinMessage()
@@ -110,82 +131,90 @@ public class UIHandler : MonoBehaviour
     }
 
     public void ShowGameComplete()
-{
-    UIDocument document = GetComponent<UIDocument>();
-    VisualElement root = document.rootVisualElement;
-
-    if (root.Q("VictoryScreen") != null)
-        return;
-
-    // Fullscreen background
-    VisualElement panel = new VisualElement();
-    panel.name = "VictoryScreen";
-
-    panel.style.position = Position.Absolute;
-    panel.style.top = 0;
-    panel.style.bottom = 0;
-    panel.style.left = 0;
-    panel.style.right = 0;
-
-    panel.style.backgroundColor = Color.black;
-    panel.style.backgroundImage =
-        new StyleBackground(victoryBackground);
-
-    panel.style.backgroundSize =
-        new BackgroundSize(BackgroundSizeType.Cover);
-
-    // Victory title
-    Label title = new Label("YOU'VE RETURNED TO LIFE");
-
-    title.style.position = Position.Absolute;
-    title.style.top = Length.Percent(4);
-    title.style.left = 0;
-    title.style.right = 0;
-    title.style.fontSize = 64;
-    title.style.color = batteryNormalColor;
-    title.style.unityTextAlign = TextAnchor.MiddleCenter;
-    title.style.unityFontStyleAndWeight = FontStyle.Bold;
-
-    // Ending message
-    Label subtitle = new Label(
-        "The Mind remembers. The Soul speaks. The Body breathes.");
-
-    subtitle.style.position = Position.Absolute;
-    subtitle.style.top = Length.Percent(13);
-    subtitle.style.left = 0;
-    subtitle.style.right = 0;
-    subtitle.style.fontSize = 28;
-    subtitle.style.color = Color.white;
-    subtitle.style.unityTextAlign = TextAnchor.MiddleCenter;
-
-    // Main Menu button
-    Button menuButton = new Button(() =>
     {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(mainMenuScene);
-    });
+        UIDocument document = GetComponent<UIDocument>();
+        VisualElement root = document.rootVisualElement;
 
-    menuButton.text = "MAIN MENU";
-    menuButton.style.position = Position.Absolute;
-    menuButton.style.bottom = Length.Percent(5);
-    menuButton.style.left = Length.Percent(40);
-    menuButton.style.width = Length.Percent(20);
-    menuButton.style.height = Length.Percent(8);
+        if (root.Q("VictoryScreen") != null)
+            return;
 
-    menuButton.style.fontSize = 32;
-    menuButton.style.backgroundColor = batteryNormalColor;
-    menuButton.style.color = new Color(0.09f, 0.08f, 0.13f);
-    menuButton.style.unityFontStyleAndWeight = FontStyle.Bold;
+        // Fullscreen background
+        VisualElement panel = new VisualElement();
+        panel.name = "VictoryScreen";
 
-    menuButton.style.borderTopLeftRadius = 12;
-    menuButton.style.borderTopRightRadius = 12;
-    menuButton.style.borderBottomLeftRadius = 12;
-    menuButton.style.borderBottomRightRadius = 12;
+        panel.style.position = Position.Absolute;
+        panel.style.top = 0;
+        panel.style.bottom = 0;
+        panel.style.left = 0;
+        panel.style.right = 0;
 
-    panel.Add(title);
-    panel.Add(subtitle);
-    panel.Add(menuButton);
+        panel.style.backgroundColor = Color.black;
+        panel.style.backgroundImage =
+            new StyleBackground(victoryBackground);
 
-    root.Add(panel);
-}
+        panel.style.backgroundSize =
+            new BackgroundSize(BackgroundSizeType.Cover);
+
+        // Victory title
+        Label title = new Label("YOU'VE RETURNED TO LIFE");
+
+        title.style.position = Position.Absolute;
+        title.style.top = Length.Percent(4);
+        title.style.left = 0;
+        title.style.right = 0;
+        title.style.fontSize = 64;
+        title.style.color = batteryNormalColor;
+        title.style.unityTextAlign = TextAnchor.MiddleCenter;
+        title.style.unityFontStyleAndWeight = FontStyle.Bold;
+
+        // Ending message
+        Label subtitle = new Label(
+            "The Mind remembers. The Soul speaks. The Body breathes.");
+
+        subtitle.style.position = Position.Absolute;
+        subtitle.style.top = Length.Percent(13);
+        subtitle.style.left = 0;
+        subtitle.style.right = 0;
+        subtitle.style.fontSize = 28;
+        subtitle.style.color = Color.white;
+        subtitle.style.unityTextAlign = TextAnchor.MiddleCenter;
+
+        // Main Menu button
+        Button menuButton = new Button(LoadMainMenu);
+
+        menuButton.text = "MAIN MENU";
+        menuButton.focusable = true;
+        menuButton.style.position = Position.Absolute;
+        menuButton.style.bottom = Length.Percent(5);
+        menuButton.style.left = Length.Percent(40);
+        menuButton.style.width = Length.Percent(20);
+        menuButton.style.height = Length.Percent(8);
+
+        menuButton.style.fontSize = 32;
+        menuButton.style.backgroundColor = batteryNormalColor;
+        menuButton.style.color = new Color(0.09f, 0.08f, 0.13f);
+        menuButton.style.unityFontStyleAndWeight = FontStyle.Bold;
+
+        menuButton.style.borderTopLeftRadius = 12;
+        menuButton.style.borderTopRightRadius = 12;
+        menuButton.style.borderBottomLeftRadius = 12;
+        menuButton.style.borderBottomRightRadius = 12;
+
+        // Highlight when focused by controller or hovered
+        Color normalBg = batteryNormalColor;
+        Color focusBg = Color.white;
+        menuButton.RegisterCallback<FocusInEvent>(evt => menuButton.style.backgroundColor = focusBg);
+        menuButton.RegisterCallback<FocusOutEvent>(evt => menuButton.style.backgroundColor = normalBg);
+
+        panel.Add(title);
+        panel.Add(subtitle);
+        panel.Add(menuButton);
+
+        root.Add(panel);
+
+        m_VictoryOpen = true;
+
+        // Give the controller focus after the panel is attached to the visual tree
+        menuButton.schedule.Execute(() => menuButton.Focus());
+    }
 }
