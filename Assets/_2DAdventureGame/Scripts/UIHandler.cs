@@ -156,7 +156,7 @@ public class UIHandler : MonoBehaviour
         title.style.color = batteryNormalColor;
         title.style.unityFontStyleAndWeight = FontStyle.Bold;
 
-        Label subtitle = new Label("Mind. Soul. Body.");
+        Label subtitle = new Label("The Mind remembers. The Soul speaks. The Body breathes.");
         subtitle.style.fontSize = 26;
         subtitle.style.color = Color.white;
         subtitle.style.marginTop = 15;
