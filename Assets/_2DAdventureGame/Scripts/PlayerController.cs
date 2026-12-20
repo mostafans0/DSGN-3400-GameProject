@@ -22,6 +22,9 @@ public class PlayerController : MonoBehaviour
     [Range(0f, 1f)] public float hiddenAlpha = 0.45f;   // Opacity while hidden (1 = fully visible)
     int shadowCount;              // How many shadow spots the player is currently inside
 
+    // --- Animation ---
+    public Animator animator;
+
     // True while the player is inside at least one shadow spot (reported by ShadowZone)
     public bool InShadowSpot { get { return shadowCount > 0; } }
 
@@ -33,6 +36,7 @@ public class PlayerController : MonoBehaviour
         MoveAction.Enable();   // Input actions must be enabled before they can be read
         rigidbody2d = GetComponent<Rigidbody2D>();
         if (bodySprite == null) bodySprite = GetComponentInChildren<SpriteRenderer>();
+        if (animator == null) animator = GetComponentInChildren<Animator>();
     }
 
     void Update()
@@ -41,9 +45,22 @@ public class PlayerController : MonoBehaviour
         move = MoveAction.ReadValue<Vector2>();
         move = Vector2.ClampMagnitude(move, 1f);
 
-        // Make the sprite see-through while hidden so the player can see the effect
+        // Update Animator and flip sprite horizontally based on movement
+        bool isMoving = move.sqrMagnitude > 0.01f;
+        if (animator != null)
+        {
+            animator.SetBool("IsMoving", isMoving);
+        }
+
         if (bodySprite != null)
         {
+            // L1_WalkLeft faces left by default, so flipX = true when moving right
+            if (move.x > 0.01f)
+                bodySprite.flipX = true;
+            else if (move.x < -0.01f)
+                bodySprite.flipX = false;
+
+            // Make the sprite see-through while hidden so the player can see the effect
             Color c = bodySprite.color;
             c.a = IsHidden ? hiddenAlpha : 1f;
             bodySprite.color = c;
