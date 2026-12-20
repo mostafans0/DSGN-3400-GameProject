@@ -132,7 +132,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.09760189, y: -2.8098269}
+  m_Offset: {x: 0.09760189, y: -1.6611218}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -142,7 +142,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 9.959286, y: 3.8616889}
+  m_Size: {x: 9.959286, y: 6.1590986}
   m_EdgeRadius: 0
 --- !u!50 &1922389024664041083
 Rigidbody2D:
@@ -184,9 +184,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
   changeTime: 4
-  vertical: 0
-  speed: 1.5
-  chaseSpeed: 2
+  vertical: 1
+  speed: 1.8
+  chaseSpeed: 2.2
   searchTime: 3
   catchDistance: 0.6
   flashlight: {fileID: 0}

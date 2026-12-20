@@ -27,6 +27,7 @@ public class Level1PuzzleManager : MonoBehaviour
     [Header("Audio")]
     public AudioSource sfxSource;
     public AudioClip paperTurnClip;
+    public AudioSource backgroundMusic; // Drag your Level 1 BackgroundMusic object here
 
     [Header("Mind Artifact Cutscene")]
     public GameObject artifactOverlay;
@@ -110,6 +111,7 @@ public class Level1PuzzleManager : MonoBehaviour
     {
         // 1. Brief pause so the player sees the closet swing open
         yield return new WaitForSecondsRealtime(openClosetPause);
+
         if (gameplayHud != null)
             gameplayHud.SetActive(false);
 
@@ -138,7 +140,10 @@ public class Level1PuzzleManager : MonoBehaviour
         if (artifactGlowTransform != null)
             artifactGlowTransform.localScale = startScale;
 
-        // 2. Fade in dark overlay + scale up MindArtifact & Glow
+        // Capture starting volume before fading out
+        float musicStartVolume = backgroundMusic != null ? backgroundMusic.volume : 0f;
+
+        // 2. Fade in dark overlay + scale up MindArtifact & Glow + fade out background music
         float t = 0f;
         while (t < fadeInDuration)
         {
@@ -162,7 +167,17 @@ public class Level1PuzzleManager : MonoBehaviour
                 artifactTitleText.color = c;
             }
 
+            if (backgroundMusic != null)
+                backgroundMusic.volume = Mathf.Lerp(musicStartVolume, 0f, progress);
+
             yield return null;
+        }
+
+        // Pause cleanly once volume hits 0
+        if (backgroundMusic != null)
+        {
+            backgroundMusic.volume = 0f;
+            backgroundMusic.Pause();
         }
 
         // 3. Hold with a slow breathing pulse (glow pulses slightly wider)
