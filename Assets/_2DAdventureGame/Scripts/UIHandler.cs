@@ -103,4 +103,58 @@ public class UIHandler : MonoBehaviour
         if (m_Level3Text != null)
             m_Level3Text.style.display = DisplayStyle.Flex;
     }
+
+    public void ShowGameComplete()
+{
+    UIDocument uiDocument = GetComponent<UIDocument>();
+    VisualElement root = uiDocument.rootVisualElement;
+
+    // Hide previous completion messages
+    if (m_WinText != null)
+        m_WinText.style.display = DisplayStyle.None;
+
+    if (m_Level3Text != null)
+        m_Level3Text.style.display = DisplayStyle.None;
+
+    // Create victory panel
+    VisualElement panel = new VisualElement();
+
+    panel.style.position = Position.Absolute;
+    panel.style.width = Length.Percent(80);
+    panel.style.left = Length.Percent(10);
+    panel.style.top = Length.Percent(5);
+    panel.style.height = 220;
+
+    panel.style.backgroundColor =
+    new Color(23f / 255f, 20f / 255f, 32f / 255f, 1f);
+
+    panel.style.borderTopLeftRadius = 20;
+    panel.style.borderTopRightRadius = 20;
+    panel.style.borderBottomLeftRadius = 20;
+    panel.style.borderBottomRightRadius = 20;
+
+    panel.style.alignItems = Align.Center;
+    panel.style.justifyContent = Justify.Center;
+
+    Label title = new Label("YOU'VE RETURNED TO LIFE");
+    title.style.fontSize = 40;
+    title.style.color = batteryNormalColor;
+    title.style.unityFontStyleAndWeight = FontStyle.Bold;
+
+    Label subtitle = new Label("Mind. Soul. Body.");
+    subtitle.style.fontSize = 26;
+    subtitle.style.color = Color.white;
+    subtitle.style.marginTop = 15;
+
+    Label message = new Label("Game Complete");
+    message.style.fontSize = 20;
+    message.style.color = Color.gray;
+    message.style.marginTop = 10;
+
+    panel.Add(title);
+    panel.Add(subtitle);
+    panel.Add(message);
+
+    root.Add(panel);
+}
 }
