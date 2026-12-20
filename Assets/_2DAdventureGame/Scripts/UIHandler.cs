@@ -59,10 +59,25 @@ public class UIHandler : MonoBehaviour
     {
         if (!m_VictoryOpen) return;
 
-        // Fallback so controller A / Cross or Enter / Space always triggers Main Menu
-        if (Input.GetButtonDown("Submit") ||
-            (UnityEngine.InputSystem.Gamepad.current != null &&
-             UnityEngine.InputSystem.Gamepad.current.buttonSouth.wasPressedThisFrame))
+        bool submitPressed = false;
+
+        // Controller A / Cross button
+        if (UnityEngine.InputSystem.Gamepad.current != null &&
+            UnityEngine.InputSystem.Gamepad.current.buttonSouth.wasPressedThisFrame)
+        {
+            submitPressed = true;
+        }
+
+        // Keyboard Enter / Space
+        if (UnityEngine.InputSystem.Keyboard.current != null &&
+            (UnityEngine.InputSystem.Keyboard.current.enterKey.wasPressedThisFrame ||
+             UnityEngine.InputSystem.Keyboard.current.numpadEnterKey.wasPressedThisFrame ||
+             UnityEngine.InputSystem.Keyboard.current.spaceKey.wasPressedThisFrame))
+        {
+            submitPressed = true;
+        }
+
+        if (submitPressed)
         {
             LoadMainMenu();
         }
