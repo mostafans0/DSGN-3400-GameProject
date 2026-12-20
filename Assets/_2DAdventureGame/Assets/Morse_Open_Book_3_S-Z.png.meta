@@ -5,6 +5,36 @@ TextureImporter:
   - first:
       213: -8871163180644741897
     second: Morse_Open_Book_3_S-Z_0
+  - first:
+      213: -6690275499165555548
+    second: Morse_Open_Book_3_S-Z_1
+  - first:
+      213: 3930476423010897462
+    second: Morse_Open_Book_3_S-Z_2
+  - first:
+      213: 6242922050127309862
+    second: Morse_Open_Book_3_S-Z_3
+  - first:
+      213: 7766039534087923605
+    second: Morse_Open_Book_3_S-Z_4
+  - first:
+      213: -8702755006249678078
+    second: Morse_Open_Book_3_S-Z_5
+  - first:
+      213: -6218781146351096438
+    second: Morse_Open_Book_3_S-Z_6
+  - first:
+      213: -3582745151788230735
+    second: Morse_Open_Book_3_S-Z_7
+  - first:
+      213: -1134776432799116857
+    second: Morse_Open_Book_3_S-Z_8
+  - first:
+      213: -6529989453855154313
+    second: Morse_Open_Book_3_S-Z_9
+  - first:
+      213: -5812157937964226603
+    second: Morse_Open_Book_3_S-Z_10
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -117,9 +147,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 15
-        width: 1528
-        height: 984
+        y: 0
+        width: 1536
+        height: 1022
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,6 +160,226 @@ TextureImporter:
       bones: []
       spriteID: 7fc4521b61c43e480800000000000000
       internalID: -8871163180644741897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Morse_Open_Book_3_S-Z_1
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 1013
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a4ecbe41ed5723a0800000000000000
+      internalID: -6690275499165555548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Morse_Open_Book_3_S-Z_2
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 1019
+        width: 14
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63ecc9f6b7bdb8630800000000000000
+      internalID: 3930476423010897462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Morse_Open_Book_3_S-Z_3
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 1015
+        width: 40
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62caa46378053a650800000000000000
+      internalID: 6242922050127309862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Morse_Open_Book_3_S-Z_4
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 1017
+        width: 14
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59763fc5fc386cb60800000000000000
+      internalID: 7766039534087923605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Morse_Open_Book_3_S-Z_5
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 1009
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20b4c355e6a993780800000000000000
+      internalID: -8702755006249678078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Morse_Open_Book_3_S-Z_6
+      rect:
+        serializedVersion: 2
+        x: 614
+        y: 1008
+        width: 26
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8da8d3fe7372b9a0800000000000000
+      internalID: -6218781146351096438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Morse_Open_Book_3_S-Z_7
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 1015
+        width: 29
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b7d8e24448874ec0800000000000000
+      internalID: -3582745151788230735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Morse_Open_Book_3_S-Z_8
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 1015
+        width: 24
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c1168fb8d67040f0800000000000000
+      internalID: -1134776432799116857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Morse_Open_Book_3_S-Z_9
+      rect:
+        serializedVersion: 2
+        x: 1160
+        y: 1019
+        width: 17
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77f9ae76031d065a0800000000000000
+      internalID: -6529989453855154313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Morse_Open_Book_3_S-Z_10
+      rect:
+        serializedVersion: 2
+        x: 1271
+        y: 1013
+        width: 23
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d7ec294621175fa0800000000000000
+      internalID: -5812157937964226603
       vertices: []
       indices: 
       edges: []
@@ -149,6 +399,16 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       Morse_Open_Book_3_S-Z_0: -8871163180644741897
+      Morse_Open_Book_3_S-Z_1: -6690275499165555548
+      Morse_Open_Book_3_S-Z_10: -5812157937964226603
+      Morse_Open_Book_3_S-Z_2: 3930476423010897462
+      Morse_Open_Book_3_S-Z_3: 6242922050127309862
+      Morse_Open_Book_3_S-Z_4: 7766039534087923605
+      Morse_Open_Book_3_S-Z_5: -8702755006249678078
+      Morse_Open_Book_3_S-Z_6: -6218781146351096438
+      Morse_Open_Book_3_S-Z_7: -3582745151788230735
+      Morse_Open_Book_3_S-Z_8: -1134776432799116857
+      Morse_Open_Book_3_S-Z_9: -6529989453855154313
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
