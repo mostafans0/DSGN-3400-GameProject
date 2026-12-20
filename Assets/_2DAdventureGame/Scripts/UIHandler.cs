@@ -105,56 +105,72 @@ public class UIHandler : MonoBehaviour
     }
 
     public void ShowGameComplete()
-{
-    UIDocument uiDocument = GetComponent<UIDocument>();
-    VisualElement root = uiDocument.rootVisualElement;
+    {
+        UIDocument uiDocument = GetComponent<UIDocument>();
+        VisualElement root = uiDocument.rootVisualElement;
 
-    // Hide previous completion messages
-    if (m_WinText != null)
-        m_WinText.style.display = DisplayStyle.None;
+        // Hide previous completion messages & HUD containers
+        if (m_WinText != null)
+            m_WinText.style.display = DisplayStyle.None;
 
-    if (m_Level3Text != null)
-        m_Level3Text.style.display = DisplayStyle.None;
+        if (m_Level3Text != null)
+            m_Level3Text.style.display = DisplayStyle.None;
 
-    // Create victory panel
-    VisualElement panel = new VisualElement();
+        VisualElement batteryContainer = root.Q<VisualElement>("BatteryContainer");
+        if (batteryContainer != null)
+            batteryContainer.style.display = DisplayStyle.None;
 
-    panel.style.position = Position.Absolute;
-    panel.style.width = Length.Percent(80);
-    panel.style.left = Length.Percent(10);
-    panel.style.top = Length.Percent(5);
-    panel.style.height = 220;
+        VisualElement fearContainer = root.Q<VisualElement>("FearContainer");
+        if (fearContainer != null)
+            fearContainer.style.display = DisplayStyle.None;
 
-    panel.style.backgroundColor =
-    new Color(23f / 255f, 20f / 255f, 32f / 255f, 1f);
+        // Full-screen black wrapper to center the victory panel
+        VisualElement overlay = new VisualElement();
+        overlay.style.position = Position.Absolute;
+        overlay.style.left = 0;
+        overlay.style.right = 0;
+        overlay.style.top = 0;
+        overlay.style.bottom = 0;
+        overlay.style.backgroundColor = Color.black;
+        overlay.style.alignItems = Align.Center;
+        overlay.style.justifyContent = Justify.Center;
 
-    panel.style.borderTopLeftRadius = 20;
-    panel.style.borderTopRightRadius = 20;
-    panel.style.borderBottomLeftRadius = 20;
-    panel.style.borderBottomRightRadius = 20;
+        // Create victory panel
+        VisualElement panel = new VisualElement();
+        panel.style.width = Length.Percent(80);
+        panel.style.height = 220;
 
-    panel.style.alignItems = Align.Center;
-    panel.style.justifyContent = Justify.Center;
+        panel.style.backgroundColor =
+            new Color(23f / 255f, 20f / 255f, 32f / 255f, 1f);
 
-    Label title = new Label("YOU'VE RETURNED TO LIFE");
-    title.style.fontSize = 40;
-    title.style.color = batteryNormalColor;
-    title.style.unityFontStyleAndWeight = FontStyle.Bold;
+        panel.style.borderTopLeftRadius = 20;
+        panel.style.borderTopRightRadius = 20;
+        panel.style.borderBottomLeftRadius = 20;
+        panel.style.borderBottomRightRadius = 20;
 
-    Label subtitle = new Label("Mind. Soul. Body.");
-    subtitle.style.fontSize = 26;
-    subtitle.style.color = Color.white;
-    subtitle.style.marginTop = 15;
+        panel.style.alignItems = Align.Center;
+        panel.style.justifyContent = Justify.Center;
 
-    Label message = new Label("Game Complete");
-    message.style.fontSize = 20;
-    message.style.color = Color.gray;
-    message.style.marginTop = 10;
+        Label title = new Label("YOU'VE RETURNED TO LIFE");
+        title.style.fontSize = 40;
+        title.style.color = batteryNormalColor;
+        title.style.unityFontStyleAndWeight = FontStyle.Bold;
 
-    panel.Add(title);
-    panel.Add(subtitle);
-    panel.Add(message);
+        Label subtitle = new Label("Mind. Soul. Body.");
+        subtitle.style.fontSize = 26;
+        subtitle.style.color = Color.white;
+        subtitle.style.marginTop = 15;
 
-    root.Add(panel);
-}
+        Label message = new Label("Game Complete");
+        message.style.fontSize = 20;
+        message.style.color = Color.gray;
+        message.style.marginTop = 10;
+
+        panel.Add(title);
+        panel.Add(subtitle);
+        panel.Add(message);
+
+        overlay.Add(panel);
+        root.Add(overlay);
+    }
 }
