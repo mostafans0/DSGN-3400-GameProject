@@ -371,6 +371,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 109893521075673456, guid: b35fb80092298854684125a91c81834a,
+        type: 3}
+      propertyPath: obstacleMask.m_Bits
+      value: 192
+      objectReference: {fileID: 0}
     - target: {fileID: 2374135701966671087, guid: b35fb80092298854684125a91c81834a,
         type: 3}
       propertyPath: vertical
@@ -1481,7 +1486,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 30.788235, y: -3.5, z: -10}
+  m_LocalPosition: {x: 31.506317, y: -3.5, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2999,7 +3004,7 @@ GameObject:
   - component: {fileID: 1385564754}
   - component: {fileID: 1385564756}
   - component: {fileID: 1385564755}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Tilemap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -30371,6 +30376,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 109893521075673456, guid: b35fb80092298854684125a91c81834a,
+        type: 3}
+      propertyPath: obstacleMask.m_Bits
+      value: 192
+      objectReference: {fileID: 0}
     - target: {fileID: 2374135701966671087, guid: b35fb80092298854684125a91c81834a,
         type: 3}
       propertyPath: changeTime
@@ -31006,6 +31016,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 109893521075673456, guid: b35fb80092298854684125a91c81834a,
+        type: 3}
+      propertyPath: obstacleMask.m_Bits
+      value: 192
+      objectReference: {fileID: 0}
     - target: {fileID: 2374135701966671087, guid: b35fb80092298854684125a91c81834a,
         type: 3}
       propertyPath: vertical
