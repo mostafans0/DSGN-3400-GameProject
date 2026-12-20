@@ -212,7 +212,7 @@ MonoBehaviour:
   loseSightDistance: 7
   obstacleMask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 192
 --- !u!82 &1441423888536284669
 AudioSource:
   m_ObjectHideFlags: 0
